@@ -3,711 +3,372 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>كاشف خصومات الراتب والإضافي — الكويت</title>
+<title>كاشف راتبي — النسخة المدمجة الكاملة</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
-/* ============ المتغيرات والألوان الجديدة ============ */
 :root{
-  --bg:#f4f6fb;
-  --bg-tint-1:rgba(79,70,229,.05);
-  --bg-tint-2:rgba(124,58,237,.05);
-  --card:#ffffff;
-  --ink:#161b2e;
-  --muted:#5f6880;
-  --line:#e2e6f2;
-  --accent:#4f46e5;
-  --accent-2:#7c3aed;
-  --accent-hover:#4338ca;
-  --soft:#eef0ff;
-  --warm:#fef4d4;
-  --warm-ink:#8a5a00;
-  --green:#059669;
-  --red:#dc2626;
-  --shadow:0 1px 3px rgba(22,27,46,.06), 0 1px 2px rgba(22,27,46,.04);
-  --shadow-md:0 4px 12px rgba(79,70,229,.08), 0 2px 4px rgba(22,27,46,.04);
+  --bg:#f4f6fb; --card:#ffffff; --ink:#161b2e; --muted:#5f6880; --line:#dce2f0;
+  --accent:#0f766e; --accent-2:#4f46e5; --soft:#eef5f4; --warm:#fef4d4; --warm-ink:#8a5a00;
+  --red:#dc2626; --green:#059669; --shadow:0 4px 14px rgba(22,27,46,.06);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0e1122;
-    --bg-tint-1:rgba(139,133,255,.05);
-    --bg-tint-2:rgba(167,139,250,.05);
-    --card:#181c31;
-    --ink:#e8ecf7;
-    --muted:#8f98ae;
-    --line:#2a3050;
-    --accent:#8b85ff;
-    --accent-2:#a78bfa;
-    --accent-hover:#a5a1ff;
-    --soft:#1d2240;
-    --warm:#3a2f10;
-    --warm-ink:#fbbf24;
-    --green:#4ade80;
-    --red:#f87171;
-    --shadow:0 1px 3px rgba(0,0,0,.35);
-    --shadow-md:0 4px 12px rgba(0,0,0,.4);
+  :root{
+    --bg:#0d1322; --card:#151d31; --ink:#e8ecf7; --muted:#94a3b8; --line:#2a3754;
+    --accent:#2dd4bf; --accent-2:#8b85ff; --soft:#152830; --warm:#3a2f10; --warm-ink:#fbbf24;
+    --red:#f87171; --green:#4ade80; --shadow:0 6px 18px rgba(0,0,0,.38);
     color-scheme:dark;
   }
 }
-:root[data-theme="dark"]{
-  --bg:#0e1122;
-  --bg-tint-1:rgba(139,133,255,.05);
-  --bg-tint-2:rgba(167,139,250,.05);
-  --card:#181c31;
-  --ink:#e8ecf7;
-  --muted:#8f98ae;
-  --line:#2a3050;
-  --accent:#8b85ff;
-  --accent-2:#a78bfa;
-  --accent-hover:#a5a1ff;
-  --soft:#1d2240;
-  --warm:#3a2f10;
-  --warm-ink:#fbbf24;
-  --green:#4ade80;
-  --red:#f87171;
-  --shadow:0 1px 3px rgba(0,0,0,.35);
-  --shadow-md:0 4px 12px rgba(0,0,0,.4);
-  color-scheme:dark;
-}
-
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  background:var(--bg);
-  background-image:linear-gradient(135deg,var(--bg-tint-1) 0%,var(--bg-tint-2) 100%);
-  background-attachment:fixed;
-  color:var(--ink);
-  font:16px/1.65 Tajawal,Tahoma,Arial,sans-serif;
-  padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(120px + env(safe-area-inset-bottom,0px));
-}
-main{max-width:880px;margin:auto}
-
-/* ============ العناوين ============ */
-h1{
-  font-size:26px;margin:6px 0 4px;font-weight:800;letter-spacing:-.3px;
-  color:var(--accent);
-}
-h1::after{
-  content:"";display:block;width:56px;height:4px;margin-top:6px;
-  border-radius:2px;
-  background:linear-gradient(90deg,var(--accent),var(--accent-2));
-}
-h2{font-size:18px;margin:0 0 12px;font-weight:800}
-h3{font-size:15px;margin:18px 0 8px;color:var(--accent);font-weight:800}
-.sub{color:var(--muted);margin:10px 0 16px;font-size:14px}
-
-/* ============ البطاقات ============ */
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:16px;margin:12px 0;box-shadow:var(--shadow);
-}
-
-/* ============ الحقول ============ */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
-input,select{
-  width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;
-  background:var(--card);color:var(--ink);font:inherit;
-  transition:border-color .15s,box-shadow .15s;
-}
-input:focus,select:focus{
-  outline:none;border-color:var(--accent);
-  box-shadow:0 0 0 3px rgba(79,70,229,.15);
-}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
-/* ============ صفوف البدلات / الخصومات ============ */
-.row{
-  display:grid;grid-template-columns:1.6fr 1fr auto auto;gap:10px;align-items:end;
-  padding:10px 0;border-bottom:1px dashed var(--line);
-}
-.row.ded{grid-template-columns:1.6fr 1fr auto}
-.row .chk{display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap;padding-bottom:10px;font-weight:500;color:var(--ink)}
-.row .chk input{width:auto}
-
-/* ============ الأزرار ============ */
-button{
-  border:0;border-radius:11px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;
-  background:var(--accent);color:#fff;
-  box-shadow:0 1px 2px rgba(79,70,229,.2);
-  transition:background .15s, transform .05s, box-shadow .15s;
-}
-button:hover{background:var(--accent-hover);box-shadow:var(--shadow-md)}
-button:active{transform:translateY(1px)}
-button.ghost{background:var(--soft);color:var(--accent);box-shadow:none;border:1px solid transparent}
-button.ghost:hover{background:var(--card);border-color:var(--accent);color:var(--accent-hover)}
-button.mini{padding:7px 11px;font-size:12px;border-radius:9px}
-button.x{background:none;color:var(--red);padding:10px 8px;box-shadow:none}
-button.x:hover{background:rgba(220,38,38,.08);color:var(--red)}
-
-/* ============ خطوات الإضافي ============ */
-.ot{
-  display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:10px;align-items:end;
-  padding:10px 0;border-bottom:1px dashed var(--line);
-}
-.ot b{font-size:15px;padding-bottom:9px;color:var(--accent)}
-.ot .v{
-  grid-column:1/-1;margin:0;font-size:13px;font-variant-numeric:tabular-nums;
-  background:var(--soft);border-radius:9px;padding:8px 12px;color:var(--ink);
-}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Tajawal,Tahoma,sans-serif;padding:16px 14px 118px}
+main{max-width:960px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h1{margin:0;font-size:23px;font-weight:800;color:var(--accent)}
+h3{font-size:15px;margin:16px 0 8px;color:var(--accent);font-weight:800}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:#06201e}
+button.ghost{background:var(--soft);color:var(--accent);border:1px solid var(--line)}
+button.mini{padding:6px 10px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.kpi{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px;text-align:center}
+.kpi small{display:block;color:var(--muted);font-size:11px}
+.kpi strong{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.neg{color:var(--red)!important} .pos{color:var(--green)!important}
 .note{color:var(--muted);font-size:13px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:12px;border-radius:20px;padding:4px 10px;background:var(--soft);color:var(--accent);font-weight:600}
-.chip.h{background:var(--warm);color:var(--warm-ink)}
-
-/* ============ الجداول ============ */
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-td{padding:10px 4px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:top}
-td:last-child{text-align:left;white-space:nowrap;font-weight:700;color:var(--ink)}
-tr.subtot td{font-weight:800;background:var(--soft)}
-tr.subtot td:last-child{color:var(--accent)}
-tr.tot td{font-weight:800;border-bottom:0;font-size:16px;padding-top:14px;border-top:2px solid var(--accent)}
-tr.tot td:last-child{color:var(--accent);font-size:18px}
-.neg{color:var(--red)!important}
-.pos{color:var(--green)!important}
-
-ul{padding-inline-start:20px;margin:6px 0}
-
-/* ============ كروت الاحتمالات ============ */
-.hit{
-  background:var(--soft);border-right:4px solid var(--accent);
-  padding:12px 14px;border-radius:11px;margin:10px 0;
-  break-inside:avoid;page-break-inside:avoid;
-}
-.hit.top{
-  border:2px solid var(--green);border-right-width:6px;
-  background:var(--soft);box-shadow:var(--shadow-md);
-}
-.hit.exact{border-right-color:var(--green)}
-.hit.warn{background:var(--warm);border-right-color:#d97706;color:var(--warm-ink)}
-.hit.warn .note{color:var(--warm-ink);opacity:.85}
-
-/* ============ خطوات الآلة الحاسبة ============ */
-.calc-steps{
-  margin:10px 0 0;padding:10px 12px;
-  background:var(--card);border:1px dashed var(--line);border-radius:10px;
-  font-size:13px;font-variant-numeric:tabular-nums;
-  break-inside:avoid;page-break-inside:avoid;
-}
-.calc-steps div{padding:3px 0;word-break:break-word;overflow-wrap:anywhere;line-height:1.55}
-
-/* ============ صندوق الافتراضات ============ */
-.assump-box{
-  background:var(--soft);border:1px solid var(--line);border-radius:13px;
-  padding:12px 14px;margin:10px 0 14px;font-size:13.5px;line-height:1.7;
-  break-inside:avoid;page-break-inside:avoid;
-}
-.assump-box div{padding:3px 0}
-.assump-box b{color:var(--accent)}
-
-/* ============ ملخص التقرير الجديد ============ */
-.report-summary{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
-  margin:12px 0 14px;padding:14px;
-  background:linear-gradient(135deg,rgba(79,70,229,.06),rgba(124,58,237,.06));
-  border:1px solid var(--line);border-radius:14px;
-  break-inside:avoid;page-break-inside:avoid;
-}
-.rs-item{text-align:center;padding:4px}
-.rs-item small{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:4px;letter-spacing:.2px}
-.rs-item strong{font-size:17px;font-variant-numeric:tabular-nums;display:block;color:var(--ink);font-weight:800}
-
-/* ============ الشارات ============ */
-.badge{
-  display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:14px;
-  background:var(--card);color:var(--muted);margin-inline-start:6px;
-  border:1px solid var(--line);vertical-align:middle;
-}
-.badge.hi{background:var(--green);color:#fff;border-color:var(--green)}
-.badge.mid{background:var(--accent);color:#fff;border-color:var(--accent)}
-
-/* ============ شريط الخطوات ============ */
-.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 16px}
-.step-btn{
-  padding:10px 4px;font-size:12px;border-radius:11px;
-  background:var(--card);color:var(--muted);border:1px solid var(--line);
-  text-align:center;font-weight:700;box-shadow:none;
-}
-.step-btn:hover{background:var(--soft);border-color:var(--accent);color:var(--accent)}
-.step-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:var(--shadow-md)}
-.step-btn.done{background:var(--soft);color:var(--accent);border-color:var(--accent)}
-
-.step-nav{
-  display:flex;gap:8px;justify-content:space-between;align-items:center;
-  margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
-}
-.step-nav .spacer{flex:1}
-
-.cal-inline{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
-.rep-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-
-/* ============ الشريط السفلي ============ */
-.bar{
-  position:fixed;inset:auto 0 0;background:var(--card);
-  border-top:1px solid var(--line);
-  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
-  z-index:5;box-shadow:0 -2px 12px rgba(22,27,46,.06);
-}
-.bar .in{max-width:880px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.bar small{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:2px}
-.bar strong{font-size:16px;font-variant-numeric:tabular-nums;font-weight:800;display:block}
-
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
 .hidden{display:none}
-.print-only{display:none}
-
-/* ============ الموبايل ============ */
-@media (max-width:560px){
-  body{padding-left:12px;padding-right:12px}
-  h1{font-size:22px}
-  .row{grid-template-columns:1fr 1fr}
-  .row .nm{grid-column:1/-1}
-  .ot{grid-template-columns:1fr 1fr 1fr}
-  .ot b{grid-column:1/-1;padding:0 0 4px}
-  .stepper{gap:5px}
-  .step-btn{font-size:10.5px;padding:8px 2px}
-  .report-summary{grid-template-columns:1fr;gap:0;padding:6px 12px}
-  .rs-item{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:9px 0;border-bottom:1px dashed var(--line);text-align:right;
-  }
-  .rs-item:last-child{border-bottom:0}
-  .rs-item small{margin:0;text-align:right}
-  .rs-item strong{font-size:15px}
-  td{font-size:14px;padding:9px 3px}
-  tr.tot td{font-size:15px}
-  tr.tot td:last-child{font-size:16px}
-  .bar strong{font-size:14px}
-  .bar small{font-size:10px}
-  .hit{padding:10px 12px}
-  .calc-steps{padding:9px 11px;font-size:12.5px}
-}
-
-@media (max-width:380px){
-  .stepper{grid-template-columns:repeat(5,1fr);gap:3px}
-  .step-btn{font-size:9.5px;padding:7px 1px}
-  h1{font-size:20px}
-}
-
-/* ============ احترام تفضيل تقليل الحركة ============ */
-@media (prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important}
-  html{scroll-behavior:auto!important}
-}
-
-/* ============ إعدادات الطباعة ============ */
-@page{
-  size:A4;
-  margin:12mm;
-}
-@media print{
-  /* إخفاء كل واجهة التحكم */
-  .bar,.tools,.stepper,.step-nav,.no-print,button,.cal-inline,
-  .wizard-pane,.sub{display:none!important}
-
-  /* إخفاء خلفيات الشاشة */
-  html,body{
-    background:#fff!important;
-    background-image:none!important;
-    color:#000!important;
-    padding:0!important;
-    margin:0!important;
-    font-size:11pt;
-    line-height:1.5;
-  }
-  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-
-  main{max-width:100%}
-
-  /* إظهار التقرير دايمًا */
-  #reportCard{display:block!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;background:#fff!important}
-  #reportCard>.rep-head>div>h2:first-of-type{display:none} /* نستخدم العنوان المخصص للطباعة */
-  .print-only{display:block!important}
-
-  /* عنوان الطباعة */
-  .print-only h2{font-size:16pt;margin:0 0 4px;color:#000;font-weight:800}
-
-  h1,h2,h3{color:#000!important;page-break-after:avoid}
-  h1::after{background:#000}
-
-  .card{
-    border:1px solid #bbb;box-shadow:none;background:#fff;
-    break-inside:avoid;page-break-inside:avoid;
-  }
-
-  /* الأقسام المهمة لا تتقطع */
-  .assump-box,.calc-steps,.hit,.report-summary{
-    break-inside:avoid!important;
-    page-break-inside:avoid!important;
-  }
-  .hit.top{border-width:2px}
-  h3{break-after:avoid-page;page-break-after:avoid}
-
-  /* الجداول */
-  table{page-break-inside:auto}
-  tr{break-inside:avoid;page-break-inside:avoid}
-  thead{display:table-header-group}
-  td{padding:6px 4px;font-size:10.5pt;color:#000!important;border-bottom:1px solid #ddd}
-
-  /* ألوان الشارات المطبوعة */
-  .badge{
-    background:#eef!important;color:#000!important;border:1px solid #999!important;
-  }
-  .badge.hi{background:#e6f6ec!important;border-color:#059669!important}
-  .badge.mid{background:#eef0ff!important;border-color:#4f46e5!important}
-
-  /* خلفيات البطاقات */
-  .report-summary,.assump-box,.hit,.calc-steps,.ot .v,tr.subtot td{
-    background:#f7f8fb!important;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact;
-  }
-  .hit.top{background:#f4f9f4!important}
-  .hit.warn{background:#fdf8e1!important;color:#000!important}
-
-  /* تجنب الألوان الحمراء/الخضراء فقط - أضف تمييز بديل */
-  .neg{color:#b91c1c!important;font-weight:800}
-  .pos{color:#047857!important;font-weight:800}
-
-  /* فواصل الصفحات */
-  #detail{break-inside:auto}
-  #analysis h3{break-after:avoid-page}
-  #analysis>div:first-of-type{break-before:auto}
-}
-
-/* منع تجاوز النصوص الطويلة */
-.calc-steps div,.hit span,.assump-box div{
-  word-break:break-word;overflow-wrap:anywhere;
-}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;font-size:13.5px;vertical-align:top}
+th{background:var(--soft);color:var(--muted)}
+td:last-child,th:last-child{text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:12px;border-radius:20px;padding:3px 10px;background:var(--soft);color:var(--accent);font-weight:700}
+.chip.h{background:var(--warm);color:var(--warm-ink)}
+.hit{background:var(--soft);border:1px solid var(--line);border-right:4px solid var(--accent);padding:12px 14px;border-radius:12px;margin:10px 0;break-inside:avoid}
+.hit.top{border:2px solid var(--green);border-right-width:6px;box-shadow:0 3px 12px rgba(5,150,105,.12)}
+.hit.warn{background:var(--warm);border-color:rgba(217,119,6,.35);border-right:4px solid #d97706;color:var(--warm-ink)}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-inline-start:6px}
+.badge.hi{background:var(--green);color:#fff;border-color:var(--green)}
+.badge.mid{background:var(--accent-2);color:#fff;border-color:var(--accent-2)}
+.calc-steps{margin-top:8px;padding:9px 11px;border:1px dashed var(--line);border-radius:9px;background:var(--card);font-size:12.5px}
+.calc-steps div{padding:2px 0;word-break:break-word;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:1.5fr 1fr auto auto;gap:8px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--line)}
+.row .chk{display:flex;gap:5px;align-items:center;font-size:12px;white-space:nowrap;padding-bottom:8px}
+.row .chk input{width:auto}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px;z-index:10}
+.bar .in{max-width:960px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.sig-footer{margin-top:16px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sig-brand{display:flex;align-items:center;gap:12px}
+.sig-mark{width:38px;height:38px;border-radius:11px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:0 0 auto}
+.sig-title{font-weight:800;letter-spacing:.08em;font-size:13.5px;color:var(--ink);direction:ltr;text-align:left}
+.sig-sub{font-size:11px;color:var(--muted);letter-spacing:.05em;direction:ltr;text-align:left}
+.sig-meta{font-size:12px;color:var(--muted)}
+.hr-box{border:2px solid #0f172a;border-radius:12px;padding:18px;background:#fff;color:#0f172a}
+.hr-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 14px;font-size:13.5px}
+.hr-sign{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:22px}
+.hr-sign div{border-top:1px solid #334155;padding-top:6px;font-size:13px}
+@page{size:A4;margin:12mm}
+@media(max-width:640px){.kpis,.hr-meta,.hr-sign{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}}
+@media print{.no-print,.bar{display:none!important}body{background:#fff;padding:0;color:#000}.card,.sig-footer{border:0;box-shadow:none}}
 </style>
 </head>
 <body>
 <main>
-<h1>كاشف خصومات الراتب والإضافي</h1>
-<p class="sub">احسب راتبك المتوقع بالكويت وقارنه بالمستلم لاكتشاف مصدر أي خصم أو فرق تلقائيًا.</p>
-
-<nav class="stepper no-print" aria-label="خطوات الإدخال">
-  <button type="button" class="step-btn active" data-step="1">1. الفترة</button>
-  <button type="button" class="step-btn" data-step="2">2. البدلات</button>
-  <button type="button" class="step-btn" data-step="3">3. الإضافي</button>
-  <button type="button" class="step-btn" data-step="4">4. الخصومات</button>
-  <button type="button" class="step-btn" data-step="5">5. المطابقة</button>
-</nav>
-
-<div id="wizardView">
-<section class="card wizard-pane" data-pane="1"><h2>الخطوة 1 من 5 — الفترة وأساس أجر الساعة</h2>
-<div class="grid">
-<div><label for="month">الشهر</label><select id="month"></select></div>
-<div><label for="year">السنة</label><input id="year" type="number" min="2025" max="2035" inputmode="numeric"></div>
-<div><label for="days">أيام العمل المرجعية بالشهر</label><input id="days" type="number" min="1" step="1" value="26" inputmode="decimal"></div>
-<div><label for="hpd">ساعات العمل باليوم</label><input id="hpd" type="number" min="1" step="0.5" value="8" inputmode="decimal"></div>
-</div>
-<p class="note">الأجر اليومي = الراتب المرجعي ÷ أيام الشهر المرجعية، وأجر الساعة = الأجر اليومي ÷ ساعات اليوم. عدّل الأرقام حسب عقدك أو سياسة شركتك.</p>
-<div class="step-nav">
-  <span class="spacer"></span>
-  <button type="button" class="ghost mini" id="jumpReportFrom1">عرض التقرير</button>
-  <button type="button" data-next="2">التالي ←</button>
-</div>
-</section>
-
-<section class="card wizard-pane hidden" data-pane="2"><h2>الخطوة 2 من 5 — الراتب والبدلات</h2>
-<div class="grid"><div><label for="basic">الراتب الأساسي (د.ك)</label><input id="basic" type="number" min="0" step="0.001" value="200" inputmode="decimal"></div></div>
-<div id="alw"></div>
-<div class="tools">
-<button class="ghost" data-add="alw">+ إضافة بدل</button>
-<button class="ghost mini" type="button" data-preset="alw" data-name="طبيعة عمل" data-hourly="1">+ طبيعة عمل (مع الأساسي)</button>
-<button class="ghost mini" type="button" data-preset="alw" data-name="تشجيعية" data-hourly="1">+ تشجيعية (مع الأساسي)</button>
-<button class="ghost mini" type="button" data-preset="alw" data-name="معيشة" data-hourly="0">+ معيشة</button>
-<button class="ghost mini" type="button" data-preset="alw" data-name="مواصلات" data-hourly="0">+ مواصلات</button>
-</div>
-<p class="note" id="baseSummary"></p>
-<div class="step-nav">
-  <button type="button" class="ghost" data-prev="1">→ السابق</button>
-  <button type="button" data-next="3">التالي ←</button>
-</div>
-</section>
-
-<section class="card wizard-pane hidden" data-pane="3"><h2>الخطوة 3 من 5 — الإضافي وجمعات وعطلات الشهر</h2>
-<p class="note">اكتب ساعات الإضافي في اليوم الواحد، وعدد الأيام يتحسب تلقائيًا من التقويم (تقدر تغيّره).</p>
-<div class="ot"><b>أيام العمل العادية</b><div><label for="hN">ساعات يوميًا</label><input id="hN" type="number" min="0" step="0.25" value="0.5" inputmode="decimal"></div><div><label for="dN">عدد الأيام</label><input id="dN" type="number" min="0" inputmode="numeric"></div><div><label for="rN">المعامل</label><input id="rN" type="number" step="0.05" value="1.25" inputmode="decimal"></div><p class="v" id="vN"></p></div>
-<div class="ot"><b>أيام الجمعة</b><div><label for="hF">ساعات يوميًا</label><input id="hF" type="number" min="0" step="0.25" value="8" inputmode="decimal"></div><div><label for="dF">عدد الأيام</label><input id="dF" type="number" min="0" inputmode="numeric"></div><div><label for="rF">المعامل</label><input id="rF" type="number" step="0.05" value="1.5" inputmode="decimal"></div><p class="v" id="vF"></p></div>
-<div class="ot"><b>الأعياد والعطلات</b><div><label for="hH">ساعات يوميًا</label><input id="hH" type="number" min="0" step="0.25" value="0" inputmode="decimal"></div><div><label for="dH">عدد الأيام</label><input id="dH" type="number" min="0" inputmode="numeric"></div><div><label for="rH">المعامل</label><input id="rH" type="number" step="0.05" value="2" inputmode="decimal"></div><p class="v" id="vH"></p></div>
-<div class="tools">
-<button class="ghost mini" type="button" id="autoDaysBtn">استخدام أيام الشهر التلقائية</button>
-<button class="ghost mini" type="button" id="clearOtBtn">تصفير ساعات الإضافي</button>
-</div>
-<div class="cal-inline">
-<label>أيام الجمعة</label><div class="chips" id="fridays"></div>
-<label style="margin-top:10px">المناسبات والعطلات</label><div class="chips" id="hols"></div>
-<p class="note">المعاملات الافتراضية (125٪ و150٪ و200٪) شائعة بالقطاع الأهلي، والتواريخ الهجرية تقريبية وقد تتغير بيوم حسب رؤية الهلال وقرار مجلس الوزراء.</p>
-</div>
-<div class="step-nav">
-  <button type="button" class="ghost" data-prev="2">→ السابق</button>
-  <button type="button" data-next="4">التالي ←</button>
-</div>
-</section>
-
-<section class="card wizard-pane hidden" data-pane="4"><h2>الخطوة 4 من 5 — الخصومات المعروفة</h2>
-<div id="ded"></div>
-<div class="tools">
-<button class="ghost" data-add="ded">+ إضافة خصم</button>
-<button class="ghost mini" type="button" data-preset="ded" data-name="سلفة">+ سلفة</button>
-<button class="ghost mini" type="button" data-preset="ded" data-name="بدل عهدة">+ بدل عهدة</button>
-<button class="ghost mini" type="button" data-preset="ded" data-name="تأمينات">+ تأمينات</button>
-<button class="ghost mini" type="button" data-preset="ded" data-name="غياب معلوم">+ غياب معلوم</button>
-</div>
-<p class="note">أضف هنا الخصومات المؤكدة (سلفة، عهدة، تأمينات، غياب معلوم) ليتم عزلها قبل كشف الخصومات الخفية.</p>
-<div class="step-nav">
-  <button type="button" class="ghost" data-prev="3">→ السابق</button>
-  <button type="button" data-next="5">التالي ←</button>
-</div>
-</section>
-
-<section class="card wizard-pane hidden" data-pane="5"><h2>الخطوة 5 من 5 — الراتب المستلم وعرض التقرير</h2>
-<div class="grid"><div><label for="received">الراتب المستلم فعليًا (د.ك)</label><input id="received" type="number" min="0" step="0.001" value="0" inputmode="decimal"></div></div>
-<p class="note">أدخل المبلغ النهائي الذي نزل في حسابك أو كشف الراتب ثم اضغط على زر عرض التقرير لمراجعة الافتراضات وخطوات الآلة الحاسبة.</p>
-<div class="tools">
-<button type="button" id="showReportBtn">احسب واعرض التقرير والاحتمالات</button>
-<button class="ghost" type="button" id="sampleBtn">تعبئة مثال سبتمبر 2026</button>
-<button class="ghost" type="button" id="reset">مسح البيانات</button>
-</div>
-<div class="step-nav">
-  <button type="button" class="ghost" data-prev="4">→ السابق</button>
-  <span class="spacer"></span>
-</div>
-</section>
-</div>
-
-<section class="card" id="reportCard">
-  <div class="print-only">
-    <h2>كاشف خصومات الراتب — التقرير التفصيلي</h2>
-    <div class="note" id="reportMetaPrint"></div>
-  </div>
-  <div class="rep-head no-print">
+  <div class="top no-print">
     <div>
-      <h2 style="margin:0">المطابقة وكشف الخصم</h2>
-      <div class="note" id="reportMeta"></div>
+      <h1>كاشف راتبي</h1>
+      <div class="note">تشخيص مركّب كامل • تقويم الكويت • لقطة محفوظة • خطاب HR جاهز</div>
     </div>
-    <button type="button" class="ghost mini no-print" id="backToStepsBtn">→ تعديل البيانات</button>
+    <div class="tabs">
+      <button class="ghost" data-tab="home">الشهر</button>
+      <button class="ghost" data-tab="annual">السجل والخطاب</button>
+      <button class="ghost" data-tab="setup">ثوابتي</button>
+    </div>
   </div>
 
-  <!-- ملخص التقرير: 3 أرقام أساسية -->
-  <div class="report-summary" id="reportSummary">
-    <div class="rs-item"><small>الإجمالي العام</small><strong id="rsGross">0.000</strong></div>
-    <div class="rs-item"><small>المتوقع (الصافي)</small><strong id="rsExp">0.000</strong></div>
-    <div class="rs-item"><small>الفرق (المستلم − المتوقع)</small><strong id="rsDiff">0.000</strong></div>
-  </div>
+  <!-- الشهر -->
+  <section id="tab-home">
+    <div class="card">
+      <div class="grid">
+        <div><label>الشهر</label><select id="mSel"></select></div>
+        <div><label>السنة</label><input id="ySel" type="number" min="2025" max="2035" value="2026"></div>
+        <div><label>المستلم فعليًا (د.ك)</label><input id="recInp" type="number" step="0.001" placeholder="أدخل 0 إذا صُفر"></div>
+        <div><label>تاريخ التحويل</label><input id="payDate" type="date"></div>
+      </div>
+      <div class="grid" style="margin-top:10px">
+        <div><label>غياب الشهر (أيام)</label><input id="absDays" type="number" step="0.5" value="0"></div>
+        <div><label>إضافي إضافي (ساعات)</label><input id="extraOtHrs" type="number" step="0.25" value="0"></div>
+        <div><label>مرجع الكشف</label><input id="slipRef" type="text" placeholder="PAY-2026-12"></div>
+        <div><label>ملاحظة</label><input id="noteInp" type="text" placeholder="سبب أو قيد"></div>
+      </div>
 
-  <div class="assump-box" id="assumptionsBox"></div>
+      <div class="grid" style="margin-top:10px">
+        <div><label>أيام العادي (تجاوز)</label><input id="dN" type="number" min="0"></div>
+        <div><label>أيام الجمعة (تجاوز)</label><input id="dF" type="number" min="0"></div>
+        <div><label>أيام العطلات (تجاوز)</label><input id="dH" type="number" min="0"></div>
+        <div class="tools" style="margin-top:18px">
+          <button class="ghost mini" type="button" id="autoDaysBtn">أيام تلقائية</button>
+        </div>
+      </div>
 
-  <h3 class="print-only">تفاصيل الحساب</h3>
-  <table><tbody id="detail"></tbody></table>
-  <p id="diag" style="font-weight:700"></p>
-  <div id="analysis"></div>
-  <p class="note">التحليل يرتب الاحتمالات حسب الدقة بالفلس (مع فحص أجر الساعة الخام والمقرّب) وواقعية السبب في أنظمة الرواتب، ويُعد مرجعًا مساعدًا للمراجعة مع قسم الموارد البشرية والرواتب.</p>
-  <div class="tools no-print">
-    <button type="button" id="printBtn">طباعة / حفظ PDF</button>
-    <button class="ghost" type="button" id="sampleBtn2">تعبئة مثال سبتمبر 2026</button>
-    <button class="ghost" type="button" id="reset2">مسح البيانات</button>
-  </div>
-</section>
+      <div style="margin-top:8px">
+        <div class="note">الجمع: <span class="chips" id="fridays"></span></div>
+        <div class="note" style="margin-top:4px">العطلات التقديرية: <span class="chips" id="hols"></span></div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><small>المرجع (أساسي+مضاف)</small><strong id="kRef">0.000</strong></div>
+        <div class="kpi"><small>اللي عليّا</small><strong id="kDue" class="neg">0.000</strong></div>
+        <div class="kpi"><small>الصافي المتوقع</small><strong id="kExp">0.000</strong></div>
+        <div class="kpi"><small>الفرق</small><strong id="kDiff">—</strong></div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button id="saveBtn">حفظ لقطة الشهر</button>
+        <button class="ghost" id="goHrBtn">فتح خطاب HR</button>
+        <span id="msg" class="note"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <table><tbody id="breakdown"></tbody></table>
+      <div id="diagSummary" style="margin-top:10px"></div>
+      <div id="analysis"></div>
+    </div>
+  </section>
+
+  <!-- السجل والخطاب -->
+  <section id="tab-annual" class="hidden">
+    <div class="card no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button onclick="window.print()">طباعة خطاب HR (A4)</button>
+      <button class="ghost" id="syncLedgerBtn">مزامنة السجل مع الثوابت</button>
+      <button class="ghost" id="waBtn">واتساب</button>
+      <button class="ghost" id="copyBtn">نسخ النص</button>
+      <span id="hrMsg" class="note"></span>
+    </div>
+    <div class="card hr-box" id="hrLetter"></div>
+  </section>
+
+  <!-- الثوابت -->
+  <section id="tab-setup" class="hidden">
+    <div class="card">
+      <div class="grid">
+        <div><label>الاسم</label><input id="empName"></div>
+        <div><label>الرقم الوظيفي</label><input id="empId"></div>
+        <div><label>المسمى</label><input id="empRole"></div>
+        <div><label>القسم</label><input id="empDept"></div>
+        <div><label>الأساسي (د.ك)</label><input id="basic" type="number" step="0.001"></div>
+        <div><label>أيام المرجع</label><input id="days" type="number"></div>
+        <div><label>ساعات اليوم</label><input id="hpd" type="number" step="0.5"></div>
+      </div>
+    </div>
+    <div class="card">
+      <b>البدلات (بالاسم وحالة الدخول في الأساسي)</b>
+      <div id="alwList"></div>
+      <div class="tools">
+        <button class="ghost mini" id="addAlwBtn">+ إضافة بدل</button>
+        <button class="ghost mini" type="button" data-preset="alw" data-name="طبيعة عمل" data-inc="1">+ طبيعة عمل</button>
+        <button class="ghost mini" type="button" data-preset="alw" data-name="تشجيعية" data-inc="1">+ تشجيعية</button>
+        <button class="ghost mini" type="button" data-preset="alw" data-name="معيشة" data-inc="0">+ معيشة</button>
+        <button class="ghost mini" type="button" data-preset="alw" data-name="مواصلات" data-inc="0">+ مواصلات</button>
+      </div>
+    </div>
+    <div class="card">
+      <b>خصومات ثابتة (شهرية)</b>
+      <div id="dedList"></div>
+      <div class="tools">
+        <button class="ghost mini" id="addDedBtn">+ إضافة خصم</button>
+        <button class="ghost mini" type="button" data-preset="ded" data-name="سلفة">+ سلفة</button>
+        <button class="ghost mini" type="button" data-preset="ded" data-name="بدل عهدة">+ بدل عهدة</button>
+        <button class="ghost mini" type="button" data-preset="ded" data-name="تأمينات">+ تأمينات</button>
+      </div>
+    </div>
+    <div class="card">
+      <b>الإضافي الافتراضي (ساعة/يوم × معامل)</b>
+      <div class="grid" style="margin-top:8px">
+        <div><label>عادي (س)</label><input id="hN" type="number" step="0.25"></div>
+        <div><label>معامل عادي</label><input id="rN" type="number" step="0.05"></div>
+        <div><label>جمعة (س)</label><input id="hF" type="number" step="0.25"></div>
+        <div><label>معامل جمعة</label><input id="rF" type="number" step="0.05"></div>
+        <div><label>أعياد (س)</label><input id="hH" type="number" step="0.25"></div>
+        <div><label>معامل أعياد</label><input id="rH" type="number" step="0.05"></div>
+      </div>
+      <div style="margin-top:12px"><button id="saveSetupBtn">حفظ الثوابت</button></div>
+    </div>
+  </section>
+
+  <footer class="sig-footer" aria-label="EL-KDWANI Signature Identity">
+    <div class="sig-brand">
+      <div class="sig-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M4 17L10 7l4 6 6-8"/>
+          <path d="M4 20h16"/>
+        </svg>
+      </div>
+      <div>
+        <div class="sig-title">EL-KDWANI · SOFTWARE &amp; SYSTEMS</div>
+        <div class="sig-sub">AHMED · SOFTWARE · DIGITAL SYSTEMS</div>
+      </div>
+    </div>
+    <div class="sig-meta">حساب محلي بالكامل • تقويم الكويت</div>
+  </footer>
 </main>
 
 <div class="bar no-print"><div class="in">
-<div><small>الإجمالي العام (قبل الخصم)</small><strong id="bGross">0.000</strong></div>
-<div><small>المتوقع (الصافي)</small><strong id="bExp">0.000</strong></div>
-<div><small>الفرق (المستلم − المتوقع)</small><strong id="bDiff">0.000</strong></div>
+  <div><small class="note">المتوقع</small><strong id="bExp">0.000</strong></div>
+  <div><small class="note">المستلم</small><strong id="bRec">—</strong></div>
+  <div><small class="note">الفرق</small><strong id="bDiff">—</strong></div>
 </div></div>
 
 <script>
-const $=id=>document.getElementById(id),KEY='kw-salary-v6';
-const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-months.forEach((x,i)=>$('month').add(new Option(x,i)));
-const r3=x=>Math.round(x*1000)/1000;
-const fmt=x=>r3(x).toFixed(3)+' د.ك';
-const fmt4=x=>(Math.round(x*10000)/10000).toFixed(4);
+const $=id=>document.getElementById(id);
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+MONTHS.forEach((m,i)=>$('mSel').add(new Option(m,i)));
+const r3=n=>Math.round((+n||0)*1000)/1000;
+const fmt=n=>r3(n).toFixed(3)+' د.ك';
+const fmt4=n=>(Math.round((+n||0)*10000)/10000).toFixed(4);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const KEY_S='my-emp-sal-v2', KEY_L='my-emp-ledger-v2';
 
-let currentStep=1,reportOpen=false,LAST_CTX=null;
+const DEFAULT_SETUP={
+  empName:'',empId:'',empRole:'',empDept:'',
+  basic:200,days:26,hpd:8,
+  alw:[
+    {n:'طبيعة عمل',v:15,i:true},
+    {n:'تشجيعية',v:15,i:true},
+    {n:'معيشة',v:10,i:false},
+    {n:'مواصلات',v:10,i:false}
+  ],
+  ded:[],hN:0.5,rN:1.25,hF:8,rF:1.5,hH:0,rH:2
+};
 
-function goStep(n,openRep=false){
-  currentStep=Math.max(1,Math.min(5,n));
-  reportOpen=openRep;
-  document.querySelectorAll('.wizard-pane').forEach(p=>{
-    const isMatch=+p.dataset.pane===currentStep && !reportOpen;
-    p.classList.toggle('hidden',!isMatch);
-  });
-  $('reportCard').classList.toggle('hidden',!reportOpen);
-  document.querySelectorAll('.step-btn').forEach(b=>{
-    const s=+b.dataset.step;
-    b.classList.toggle('active',!reportOpen && s===currentStep);
-    b.classList.toggle('done',s<currentStep || reportOpen);
-  });
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+let setup=clone(DEFAULT_SETUP);
+try{const s=JSON.parse(localStorage.getItem(KEY_S)||'null');if(s)setup={...clone(DEFAULT_SETUP),...s};}catch(e){}
+let ledger={};
+try{ledger=JSON.parse(localStorage.getItem(KEY_L)||'{}')||{};}catch(e){}
+let AUTO={N:0,F:0,H:0};
+let LAST_HR={top:'—',doc:'—'};
+
+const F_DATES=['2025-03-30','2026-03-20','2027-03-09','2028-02-26','2029-02-14','2030-02-04','2031-01-24','2032-01-14','2033-01-03','2033-12-23','2034-12-12','2035-12-01'];
+const A_DATES=['2025-06-06','2026-05-27','2027-05-16','2028-05-05','2029-04-24','2030-04-13','2031-04-02','2032-03-22','2033-03-11','2034-03-01','2035-02-18'];
+const H_DATES=['2025-06-26','2026-06-16','2027-06-06','2028-05-25','2029-05-14','2030-05-03','2031-04-23','2032-04-11','2033-04-01','2034-03-21','2035-03-10'];
+const M_DATES=['2025-09-04','2026-08-25','2027-08-14','2028-08-03','2029-07-24','2030-07-13','2031-07-02','2032-06-21','2033-06-10','2034-05-30','2035-05-20'];
+const addUtcDays=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d};
+function kuwaitEvents(y){
+  const e=[['رأس السنة الميلادية',new Date(y+'-01-01T12:00:00Z')],['العيد الوطني',new Date(y+'-02-25T12:00:00Z')],['يوم التحرير',new Date(y+'-02-26T12:00:00Z')]];
+  F_DATES.forEach(f=>{e.push(['الإسراء والمعراج ~',addUtcDays(f,-62)]);for(let i=0;i<3;i++)e.push(['عيد الفطر ~',addUtcDays(f,i)])});
+  A_DATES.forEach(a=>{e.push(['يوم عرفة ~',addUtcDays(a,-1)]);for(let i=0;i<3;i++)e.push(['عيد الأضحى ~',addUtcDays(a,i)])});
+  H_DATES.forEach(h=>e.push(['رأس السنة الهجرية ~',addUtcDays(h,0)]));
+  M_DATES.forEach(m=>e.push(['المولد النبوي ~',addUtcDays(m,0)]));
+  return e;
 }
-
-document.querySelectorAll('.step-btn').forEach(b=>b.onclick=()=>goStep(+b.dataset.step,false));
-document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>goStep(+b.dataset.next,false));
-document.querySelectorAll('[data-prev]').forEach(b=>b.onclick=()=>goStep(+b.dataset.prev,false));
-$('jumpReportFrom1').onclick=()=>goStep(5,true);
-$('showReportBtn').onclick=()=>goStep(5,true);
-$('backToStepsBtn').onclick=()=>goStep(currentStep,false);
-$('printBtn').onclick=()=>window.print();
-
-function addRow(kind,d={}){
-  const box=$(kind),div=document.createElement('div');
-  div.className='row'+(kind==='ded'?' ded':'');
-  div.innerHTML=`<div class="nm"><label>الاسم</label><input class="n" value="${esc(d.n??(kind==='alw'?'بدل':'خصم'))}"></div>
-  <div><label>المبلغ (د.ك)</label><input class="v" type="number" min="0" step="0.001" value="${+d.v||0}" inputmode="decimal"></div>
-  ${kind==='alw'?`<label class="chk"><input type="checkbox" class="in" ${d.i===false?'':'checked'}> يُحتسب مع الأساسي / الساعة</label>`:''}
-  <button class="x" type="button" aria-label="حذف">✕</button>`;
-  div.querySelector('.x').onclick=()=>{div.remove();update()};
-  box.appendChild(div);
-}
-
-document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{addRow(b.dataset.add);update()});
-document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
-  const kind=b.dataset.preset,n=b.dataset.name,i=b.dataset.hourly!=='0';
-  addRow(kind,{n,v:0,i});
-  const last=$(kind).lastElementChild;
-  if(last){const amt=last.querySelector('.v');amt.focus();amt.select()}
-  update();
-});
-
-$('autoDaysBtn').onclick=()=>{['N','F','H'].forEach(k=>$('d'+k).value='');update()};
-$('clearOtBtn').onclick=()=>{['hN','hF','hH'].forEach(id=>$(id).value='0');['dN','dF','dH'].forEach(id=>$(id).value='');update()};
-
-function runSample(){
-  $('month').value='8';
-  $('year').value='2026';
-  $('basic').value='200';
-  $('days').value='26';
-  $('hpd').value='8';
-  $('alw').innerHTML='';
-  addRow('alw',{n:'طبيعة عمل',v:15,i:true});
-  addRow('alw',{n:'تشجيعية',v:15,i:true});
-  addRow('alw',{n:'معيشة',v:10,i:false});
-  addRow('alw',{n:'مواصلات',v:10,i:false});
-  $('hN').value='0.5';
-  $('dN').value='';
-  $('rN').value='1.25';
-  $('hF').value='8';
-  $('dF').value='';
-  $('rF').value='1.5';
-  $('hH').value='0';
-  $('dH').value='';
-  $('rH').value='2';
-  $('ded').innerHTML='';
-  addRow('ded',{n:'سلفة',v:0});
-  addRow('ded',{n:'بدل عهدة',v:0});
-  $('received').value='316.07';
-  calendar();
-  update();
-  goStep(5,true);
-}
-$('sampleBtn').onclick=runSample;
-$('sampleBtn2').onclick=runSample;
-
-const rows=k=>[...$(k).querySelectorAll('.row')].map(r=>({n:r.querySelector('.n').value||'بند',v:+r.querySelector('.v').value||0,i:r.querySelector('.in')?r.querySelector('.in').checked:false}));
-const ids=['month','year','days','hpd','basic','hN','dN','rN','hF','dF','rF','hH','dH','rH','received'];let AUTO={N:0,F:0,H:0};
-const num=id=>+$(id).value||0;
-
-function save(){try{const o={alw:rows('alw'),ded:rows('ded')};ids.forEach(i=>o[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  const now=new Date();$('month').value=now.getMonth();$('year').value=now.getFullYear();
-  if(o){ids.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});(o.alw||[]).forEach(d=>addRow('alw',d));(o.ded||[]).forEach(d=>addRow('ded',d))}
-  else{
-    addRow('alw',{n:'طبيعة عمل',v:15,i:true});
-    addRow('alw',{n:'تشجيعية',v:15,i:true});
-    addRow('alw',{n:'معيشة',v:10,i:false});
-    addRow('alw',{n:'مواصلات',v:10,i:false});
-  }
-}
-
-const F=['2025-03-30','2026-03-20','2027-03-09','2028-02-26','2029-02-14','2030-02-04','2031-01-24','2032-01-14','2033-01-03','2033-12-23','2034-12-12','2035-12-01'];
-const A=['2025-06-06','2026-05-27','2027-05-16','2028-05-05','2029-04-24','2030-04-13','2031-04-02','2032-03-22','2033-03-11','2034-03-01','2035-02-18'];
-const H=['2025-06-26','2026-06-16','2027-06-06','2028-05-25','2029-05-14','2030-05-03','2031-04-23','2032-04-11','2033-04-01','2034-03-21','2035-03-10'];
-const M=['2025-09-04','2026-08-25','2027-08-14','2028-08-03','2029-07-24','2030-07-13','2031-07-02','2032-06-21','2033-06-10','2034-05-30','2035-05-20'];
-const add=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d};
-function events(y){const e=[];
-  [['رأس السنة الميلادية','01-01'],['العيد الوطني','02-25'],['يوم التحرير','02-26']].forEach(([n,md])=>e.push([n,new Date(y+'-'+md+'T12:00:00Z')]));
-  F.forEach(f=>{e.push(['الإسراء والمعراج ~',add(f,-62)]);for(let i=0;i<3;i++)e.push(['عيد الفطر ~',add(f,i)])});
-  A.forEach(a=>{e.push(['يوم عرفة ~',add(a,-1)]);for(let i=0;i<3;i++)e.push(['عيد الأضحى ~',add(a,i)])});
-  H.forEach(h=>e.push(['رأس السنة الهجرية ~',add(h,0)]));M.forEach(m=>e.push(['المولد النبوي ~',add(m,0)]));
-  return e;}
-function calendar(){const y=Math.max(2025,Math.min(2035,num('year')||new Date().getFullYear())),m=num('month'),dim=new Date(y,m+1,0).getDate(),fr=[];
+function calendar(){
+  const y=Math.max(2025,Math.min(2035,+$('ySel').value||new Date().getFullYear())), m=+$('mSel').value||0;
+  const dim=new Date(y,m+1,0).getDate(), fr=[];
   for(let d=1;d<=dim;d++)if(new Date(y,m,d).getDay()===5)fr.push(d);
   $('fridays').innerHTML=fr.map(d=>`<span class="chip">${d}</span>`).join('');
-  const hs=events(y).filter(([,d])=>d.getUTCFullYear()===y&&d.getUTCMonth()===m).sort((a,b)=>a[1]-b[1]);
-  const hd=new Set(hs.filter(([,d])=>d.getUTCDay()!==5).map(([,d])=>d.getUTCDate()));AUTO={N:dim-fr.length-hd.size,F:fr.length,H:hd.size};['N','F','H'].forEach(k=>$('d'+k).placeholder=AUTO[k]+' (تلقائي)');
-  $('hols').innerHTML=hs.length?hs.map(([n,d])=>`<span class="chip h">${d.getUTCDate()} — ${n}${d.getUTCDay()===5?' (جمعة)':''}</span>`).join(''):'<span class="note">لا توجد عطلات مسجلة لهذا الشهر</span>';}
-
-function update(){
-  const y=Math.max(2025,Math.min(2035,num('year')||new Date().getFullYear())),m=num('month'),dim=new Date(y,m+1,0).getDate();
-  const basic=num('basic'),al=rows('alw'),de=rows('ded');
-  const days=num('days')||26,hpd=num('hpd')||8;
-  const alwT=al.reduce((s,r)=>s+r.v,0),dedT=de.reduce((s,r)=>s+r.v,0);
-
-  const includedAlw=al.filter(r=>r.i).reduce((s,r)=>s+r.v,0);
-  const includedNames=al.filter(r=>r.i).map(r=>r.n);
-  const ref=basic+includedAlw;
-  const otherAlw=Math.max(0,alwT-includedAlw);
-  const gross=basic+alwT;
-
-  $('baseSummary').textContent=`إجمالي الأساسي وما يُحتسب معه: ${fmt(ref)} | باقي البدلات المستقلة: ${fmt(otherAlw)} | الإجمالي العام: ${fmt(gross)}`;
-
-  const daily=ref/days,hourly=daily/hpd;
-  const ot=[['الإضافي العادي','N'],['إضافي الجمعة','F'],['إضافي الأعياد','H']].map(([n,k])=>{
-    const rate=num('r'+k),dv=$('d'+k).value,d=dv===''?AUTO[k]:+dv,hp=num('h'+k),hrs=hp*d,v=hourly*hrs*rate;
-    $('v'+k).textContent=`${hp} ساعة × ${d} يوم = ${hrs} ساعة × ${fmt(hourly*rate)} للساعة = ${fmt(v)}`;
-    return{n,k,v,d,hp,hrs,rate,ph:hourly*rate,manual:dv!==''};
-  });
-  const otT=ot.reduce((s,o)=>s+o.v,0),exp=gross+otT-dedT,act=num('received'),diff=act-exp;
-
-  const d=new Date();
-  const todayStr=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-  const metaText=`الفترة: ${months[m]||''} ${y} (${dim} يوم) — تاريخ التقرير: ${todayStr}`;
-  $('reportMeta').textContent=metaText;
-  $('reportMetaPrint').textContent=metaText;
-
-  // ملخص التقرير
-  $('rsGross').textContent=fmt(gross+otT);
-  $('rsExp').textContent=fmt(exp);
-  $('rsDiff').textContent=fmt(diff);
-  $('rsDiff').className=diff<-.0005?'neg':diff>.0005?'pos':'';
-
-  const refDesc=includedNames.length?`الأساسي (${fmt(basic)}) + ${includedNames.join(' + ')} = ${fmt(ref)}`:`الراتب الأساسي فقط (${fmt(ref)})`;
-  const otDesc=ot.map(o=>`${o.n}: ${o.hrs} س × ${o.rate} (${o.manual?'يدوي':'تلقائي'}) = ${fmt(o.v)}`).join(' | ');
-  $('assumptionsBox').innerHTML=`
-    <div><b>• مرجع حساب اليوم والساعة:</b> ${esc(refDesc)} ÷ ${days} يوم ÷ ${hpd} ساعة = <b>${fmt(daily)}</b>/يوم، <b>${fmt4(hourly)}</b> د.ك/ساعة (تقريب 3 خانات: ${fmt(hourly)}).</div>
-    <div><b>• افتراضات الإضافي:</b> ${esc(otDesc)} — الإجمالي: <b>${fmt(otT)}</b>.</div>
-    <div><b>• الخصومات المعروفة المخصومة مسبقًا:</b> <b>${fmt(dedT)}</b> (${esc(de.filter(x=>x.v>0).map(x=>`${x.n}: ${fmt(x.v)}`).join('، ') || 'لا يوجد')}).</div>
-  `;
-
-  $('detail').innerHTML=[
-    ['الراتب الأساسي',basic],
-    ...al.map(r=>[esc(r.n)+(r.i?' (يُحتسب مع الأساسي)':''),r.v]),
-    ['إجمالي الأساسي وما يُحتسب معه',ref,0,1],
-    ['الإجمالي العام للراتب والبدلات',gross,0,1],
-    ...ot.map(o=>[o.n,o.v]),
-    ['الخصومات المعروفة',-dedT],
-    ['الأجر اليومي المرجعي',daily,1],
-    ['أجر الساعة المرجعي',hourly,1]
-  ].map(([n,v,s,sub])=>`<tr class="${s?'note':''}${sub?' subtot':''}"><td>${n}</td><td>${fmt(v)}</td></tr>`).join('')+`<tr class="tot"><td>الراتب المتوقع (الصافي)</td><td>${fmt(exp)}</td></tr>`;
-
-  $('bGross').textContent=fmt(gross+otT);
-  $('bExp').textContent=fmt(exp);
-  const cls=diff<-.0005?'neg':diff>.0005?'pos':'';$('bDiff').textContent=fmt(diff);$('bDiff').className=cls;
-  const dg=$('diag');
-  LAST_CTX={gap:Math.abs(diff),signedDiff:diff,short:diff<0,basic,ref,gross,days,hpd,dim,daily,hourly,al,de,ot,otT,exp,act};
-  if(!act){dg.textContent='أدخل الراتب المستلم لبدء المطابقة.';dg.className='note';$('analysis').innerHTML='';}
-  else if(Math.abs(diff)<.0005){dg.textContent='الراتب المستلم مطابق للحساب تمامًا (فرق 0.000 د.ك).';dg.className='pos';$('analysis').innerHTML='';}
-  else{dg.textContent=(diff<0?'يوجد نقص غير مفسَّر قدره ':'يوجد زيادة قدرها ')+fmt(Math.abs(diff));dg.className=cls;analyze(LAST_CTX);}
-  save();
+  const hs=kuwaitEvents(y).filter(([,d])=>d.getUTCFullYear()===y&&d.getUTCMonth()===m).sort((a,b)=>a[1]-b[1]);
+  const hd=new Set(hs.filter(([,d])=>d.getUTCDay()!==5).map(([,d])=>d.getUTCDate()));
+  AUTO={N:dim-fr.length-hd.size,F:fr.length,H:hd.size};
+  ['N','F','H'].forEach(k=>$('d'+k).placeholder=AUTO[k]+' (تلقائي)');
+  $('hols').innerHTML=hs.length?hs.map(([n,d])=>`<span class="chip h">${d.getUTCDate()} — ${n}${d.getUTCDay()===5?' (جمعة)':''}</span>`).join(''):'<span class="note">لا توجد عطلات مسجلة</span>';
 }
 
-function analyze(ctx){
-  const {gap,short,basic,ref,gross,days,hpd,dim,daily,hourly,al,de,ot,otT,exp,act}=ctx;
+function renderList(containerId, items, isAlw){
+  const box=$(containerId); box.innerHTML='';
+  items.forEach((it,idx)=>{
+    const d=document.createElement('div');
+    d.className='row';
+    d.innerHTML=`<div><input class="n" value="${esc(it.n)}"></div>
+      <div><input class="v" type="number" step="0.001" value="${+it.v||0}"></div>
+      ${isAlw?`<label class="chk"><input type="checkbox" class="i" ${it.i?'checked':''}> مع الأساسي</label>`:'<div></div>'}
+      <button class="ghost mini" type="button">✕</button>`;
+    d.querySelector('button').onclick=()=>{items.splice(idx,1);renderList(containerId,items,isAlw)};
+    box.appendChild(d);
+  });
+}
+function fillSetup(){
+  ['empName','empId','empRole','empDept','basic','days','hpd','hN','rN','hF','rF','hH','rH'].forEach(k=>$(k).value=setup[k]??'');
+  renderList('alwList',setup.alw||[],true);
+  renderList('dedList',setup.ded||[],false);
+}
+function readList(containerId,isAlw){
+  return [...$(containerId).querySelectorAll('.row')].map(r=>({
+    n:r.querySelector('.n').value||(isAlw?'بدل':'خصم'),
+    v:+r.querySelector('.v').value||0,
+    ...(isAlw?{i:r.querySelector('.i').checked}:{})
+  }));
+}
+function readSetup(){
+  ['empName','empId','empRole','empDept'].forEach(k=>setup[k]=$(k).value.trim());
+  ['basic','days','hpd','hN','rN','hF','rF','hH','rH'].forEach(k=>setup[k]=+$(k).value||0);
+  setup.alw=readList('alwList',true);
+  setup.ded=readList('dedList',false);
+  localStorage.setItem(KEY_S,JSON.stringify(setup));
+}
+
+function getDaysForMonth(y,m){
+  const dim=new Date(y,m+1,0).getDate();
+  const readOv=id=>$(id).value===''?null:Math.max(0,+$(id).value||0);
+  const N=readOv('dN')??AUTO.N, F=readOv('dF')??AUTO.F, H=readOv('dH')??AUTO.H;
+  return{N,F,H,dim};
+}
+
+function calc(override=null){
+  const y=override?.y ?? (+$('ySel').value||2026);
+  const m=override?.m ?? (+$('mSel').value||0);
+  const md=override?.md ?? getDaysForMonth(y,m);
+  const extraHrs=override?.extraOtHrs ?? (+$('extraOtHrs').value||0);
+  const absDays=override?.absDays ?? (+$('absDays').value||0);
+
+  const al=setup.alw||[], inc=al.filter(x=>x.i).reduce((s,x)=>s+(+x.v||0),0), excl=al.filter(x=>!x.i).reduce((s,x)=>s+(+x.v||0),0);
+  const basic=+setup.basic||0, ref=basic+inc, grossBase=basic+inc+excl;
+  const days=setup.days||26, hpd=setup.hpd||8;
+  const daily=ref/days, hourly=daily/hpd;
+
+  const ot=[
+    {n:'عادي',k:'N',hrs:(setup.hN||0)*md.N,rate:setup.rN||1.25},
+    {n:'جمعة',k:'F',hrs:(setup.hF||0)*md.F,rate:setup.rF||1.5},
+    {n:'أعياد',k:'H',hrs:(setup.hH||0)*md.H,rate:setup.rH||2}
+  ].map(o=>({...o,ph:hourly*o.rate,v:hourly*o.hrs*o.rate}));
+
+  const otAuto=ot.reduce((s,o)=>s+o.v,0);
+  const extraOt=hourly*(setup.rN||1.25)*extraHrs;
+  const otTotal=otAuto+extraOt;
+  const absCost=daily*absDays;
+  const dedFixed=(setup.ded||[]).reduce((s,x)=>s+(+x.v||0),0);
+  const due=dedFixed+absCost;
+  const gross=grossBase+otTotal;
+  const exp=gross-due;
+
+  const rawRec=override?.rawRec ?? $('recInp').value;
+  const hasRec=rawRec!=='' && rawRec!==null && rawRec!==undefined;
+  const rec=hasRec?(+rawRec||0):null;
+  const diff=hasRec?(rec-exp):null;
+  return{y,m,md,basic,ref,excl,grossBase,days,hpd,daily,hourly,ot,otAuto,extraOt,extraHrs,absDays,otTotal,absCost,dedFixed,gross,due,exp,hasRec,rec,diff,al};
+}
+
+function runFullDiagnosis(c, containerEl){
+  if(!c.hasRec){
+    containerEl.innerHTML='<div class="note">أدخل المستلم (بما في ذلك 0 إذا لم يُصرف شيء) لتشغيل التشخيص.</div>';
+    return{top:'لم يُدخل المستلم',doc:'—'};
+  }
+  const gap=Math.abs(c.diff), short=c.diff<0;
+  if(gap<0.0005){
+    containerEl.innerHTML='<div class="hit"><b>مطابق تمامًا (فرق 0.000 د.ك).</b></div>';
+    return{top:'مطابق تمامًا',doc:'لا يلزم'};
+  }
+  if(gap<0.010){
+    containerEl.innerHTML='<div class="hit"><b>هامش تقريب محاسبي</b> (لا يستدعي مطالبة مستقلة).</div>';
+    return{top:'هامش تقريب محاسبي',doc:'لا يلزم مطالبة'};
+  }
+
+  const {basic,ref,gross,days,hpd,md,daily,hourly,al,ot,otTotal:otT,exp,rec:act}=c;
+  const de=setup.ded||[];
   const candidates=[];
   const seenKeys=new Set();
 
@@ -718,149 +379,88 @@ function analyze(ctx){
       lines.push(`2) إجمالي الإضافي بالخام: ${fmt(otT)} — وبالساعة المقرّبة: ${fmt(meta.altOt)}.`);
       lines.push(`3) فرق التقريب: ${fmt(otT)} − ${fmt(meta.altOt)} = ${fmt(meta.delta)}.`);
     }else if(kind==='ot-var'){
-      const bAmt=meta.baseAmt,dDiv=meta.divDays,rOv=meta.rateOv,rnd=meta.roundHr;
-      const hRaw=(bAmt/dDiv)/hpd;
-      const hUse=rnd?r3(hRaw):hRaw;
-      lines.push(`1) أجر الساعة وفق الافتراض: ${fmt(bAmt)} ÷ ${dDiv} ÷ ${hpd} = ${fmt4(hRaw)}${rnd?` → مقرّب ${fmt(hUse)}`:''} د.ك/ساعة.`);
-      const parts=ot.filter(o=>o.hrs>0).map(o=>{
-        const rt=rOv!==null?rOv:o.rate;
-        return `${o.n}: ${o.hrs} س × ${rt} × ${fmt4(hUse)} = ${fmt(hUse*o.hrs*rt)}`;
-      });
-      lines.push(`2) الإضافي وفق هذا الافتراض: ${parts.length?parts.join(' + '):'0.000 د.ك'} = ${fmt(meta.altOt)}.`);
-      lines.push(`3) الفرق عن الإضافي المحسوب (${fmt(otT)}): ${fmt(otT)} − ${fmt(meta.altOt)} = ${fmt(meta.delta)}.`);
+      const hRaw=(meta.baseAmt/meta.divDays)/hpd, hUse=meta.roundHr?r3(hRaw):hRaw;
+      lines.push(`1) أجر الساعة وفق الافتراض: ${fmt(meta.baseAmt)} ÷ ${meta.divDays} ÷ ${hpd} = ${fmt4(hRaw)}${meta.roundHr?` → مقرّب ${fmt(hUse)}`:''} د.ك/ساعة.`);
+      lines.push(`2) الإضافي وفق هذا الافتراض = ${fmt(meta.altOt)} (الفرق: ${fmt(meta.delta)}).`);
     }else if(kind==='ot-cut'){
-      lines.push(`1) سعر ساعة ${meta.otName} (${meta.hrs} س × معامل ${meta.rate}): ${fmt4(meta.ph)} د.ك/ساعة.`);
+      lines.push(`1) سعر ساعة ${meta.otName}: ${fmt4(meta.ph)} د.ك/ساعة.`);
       lines.push(`2) قيمة ${meta.cutHrs} ساعة: ${meta.cutHrs} × ${fmt4(meta.ph)} = ${fmt(meta.delta)}.`);
     }else if(kind==='day'){
       lines.push(`1) الأجر اليومي (${meta.baseLbl}): ${fmt(meta.baseAmt)} ÷ ${days} = ${fmt(meta.dVal)} د.ك/يوم.`);
       lines.push(`2) قيمة ${meta.unit}: ${meta.mult} × ${fmt(meta.dVal)} = ${fmt(meta.delta)}.`);
     }else if(kind==='hr'){
-      lines.push(`1) أجر الساعة (${meta.baseLbl}): (${fmt(meta.baseAmt)} ÷ ${days} ÷ ${hpd}) = ${fmt4(meta.hRaw)}${meta.rnd?` → مقرّب ${fmt(meta.hUse)}`:''} د.ك/ساعة.`);
+      lines.push(`1) أجر الساعة (${meta.baseLbl}): ${fmt4(meta.hRaw)}${meta.rnd?` → مقرّب ${fmt(meta.hUse)}`:''} د.ك/ساعة.`);
       lines.push(`2) قيمة ${meta.hrs} ساعة: ${meta.hrs} × ${fmt4(meta.hUse)} = ${fmt(meta.delta)}.`);
     }else if(kind==='min'){
-      lines.push(`1) أجر الدقيقة (${meta.baseLbl}): ${fmt4(meta.hRaw)} ÷ 60 = ${(meta.perMin*1000).toFixed(2)} فلس/دقيقة.`);
-      lines.push(`2) قيمة ${meta.mins} دقيقة: ${meta.mins} × ${(meta.perMin*1000).toFixed(2)} فلس = ${fmt(meta.delta)}.`);
+      lines.push(`1) أجر الدقيقة (${meta.baseLbl}): ${(meta.perMin*1000).toFixed(2)} فلس/دقيقة.`);
+      lines.push(`2) قيمة ${meta.mins} دقيقة = ${fmt(meta.delta)}.`);
     }else if(kind==='alw-full'){
       lines.push(`1) قيمة البند (${meta.name}): ${fmt(meta.delta)}.`);
     }else if(kind==='alw-part'){
-      lines.push(`1) ${meta.pct}% من ${meta.name} (${fmt(meta.alwAmt)}): ${meta.frac} × ${fmt(meta.alwAmt)} = ${fmt(meta.delta)}.`);
+      lines.push(`1) ${meta.pct}% من ${meta.name} (${fmt(meta.alwAmt)}) = ${fmt(meta.delta)}.`);
     }else if(kind==='ded-skip'){
       lines.push(`1) قيمة الخصم المسجّل غير المطبّق (${meta.name}): ${fmt(meta.delta)}.`);
     }else if(kind==='pct'){
-      lines.push(`1) ${meta.cleanPct}% من ${meta.baseLbl} (${fmt(meta.baseAmt)}): (${meta.cleanPct} ÷ 100) × ${fmt(meta.baseAmt)} = ${fmt(meta.delta)}.`);
+      lines.push(`1) ${meta.cleanPct}% من ${meta.baseLbl} (${fmt(meta.baseAmt)}) = ${fmt(meta.delta)}.`);
     }else if(kind==='comp'){
       lines.push(`1) البند الأول (${meta.aLbl}): ${fmt(meta.aVal)} + البند الثاني (${meta.bLbl}): ${fmt(meta.bVal)} = ${fmt(meta.delta)}.`);
     }
-    const finalCheck=short?(exp - meta.delta):(exp + meta.delta);
-    const remAfterCheck=Math.abs(act - finalCheck);
-    lines.push(`4) التحقق النهائي: ${fmt(exp)} ${short?'−':'+'} ${fmt(meta.delta)} = ${fmt(finalCheck)} مقابل المستلم الفعلي ${fmt(act)} (المتبقي: ${fmt(remAfterCheck)}).`);
+    const finalCheck=short?(exp-meta.delta):(exp+meta.delta);
+    lines.push(`4) التحقق النهائي: ${fmt(exp)} ${short?'−':'+'} ${fmt(meta.delta)} = ${fmt(finalCheck)} مقابل المستلم ${fmt(act)} (المتبقي: ${fmt(Math.abs(act-finalCheck))}).`);
     return lines;
   };
 
-  const pushCandidate=(key,title,detail,remAbs,realismWeight,warn=false,calcLines=[])=>{
-    if(remAbs>0.0505)return;
-    if(seenKeys.has(key))return;
+  const pushCandidate=(key,title,detail,remAbs,realismWeight,warn=false,calcLines=[],doc='كشف الرواتب / HR')=>{
+    if(remAbs>0.0505||seenKeys.has(key))return;
     seenKeys.add(key);
-
-    let accScore=0;
-    let tier='approx';
-    let badgeText='';
     const remRounded=r3(remAbs);
-
+    let accScore=0, tier='approx', badgeText='';
     if(remRounded<=0.002){
-      accScore=100;
-      tier='exact';
+      accScore=100; tier='exact';
       badgeText=remRounded===0?'مطابقة تامة (0.000 د.ك)':`مطابقة تامة (فرق تقريب ${(remRounded*1000).toFixed(0)} فلس)`;
     }else if(remRounded<=0.015){
-      accScore=80-(remRounded*500);
-      tier='close';
+      accScore=80-(remRounded*500); tier='close';
       badgeText=`مطابقة قريبة (متبقي ${fmt(remRounded)})`;
     }else{
-      accScore=50-(remRounded*400);
-      tier='approx';
+      accScore=50-(remRounded*400); tier='approx';
       badgeText=`احتمال تقريبي (متبقي ${fmt(remRounded)})`;
     }
-
-    const totalScore=accScore+realismWeight;
-    candidates.push({title,detail,rem:remRounded,score:totalScore,tier,badgeText,warn,calcLines});
+    candidates.push({title,detail,rem:remRounded,score:accScore+realismWeight,tier,badgeText,warn,calcLines,doc});
   };
 
   if(otT>0){
-    const hourlyRounded=r3(hourly);
-    const otWithRoundedHourly=ot.reduce((s,o)=>s+(hourlyRounded*o.hrs*o.rate),0);
-    const roundDiff=Math.abs(otT-otWithRoundedHourly);
-    if(roundDiff>0.0005){
-      const rem=Math.abs(gap-roundDiff);
-      pushCandidate(
-        'ot-rounding',
-        'تقريب أجر الساعة إلى 3 خانات عشرية في نظام الرواتب',
-        `النظام حسب الساعة بـ ${fmt(hourlyRounded)} بدل ${hourly.toFixed(5)} د.ك — الإضافي يصبح ${fmt(otWithRoundedHourly)} (فرق ${fmt(roundDiff)})`,
-        rem,20,false,
-        buildCalcLines('ot-round',{altOt:otWithRoundedHourly,delta:roundDiff})
-      );
-    }
+    const hrRnd=r3(hourly);
+    const otRnd=ot.reduce((s,o)=>s+(hrRnd*o.hrs*o.rate),0)+(hrRnd*(setup.rN||1.25)*c.extraHrs);
+    const rd=Math.abs(otT-otRnd);
+    if(rd>0.0005)pushCandidate('ot-rounding','تقريب أجر الساعة إلى 3 خانات عشرية في نظام الرواتب',`الإضافي يصبح ${fmt(otRnd)} (فرق ${fmt(rd)})`,Math.abs(gap-rd),20,false,buildCalcLines('ot-round',{altOt:otRnd,delta:rd}),'شيت الإضافي ومعاملات الاحتساب');
   }
 
   if(short && otT>0){
-    const calcOt=(baseAmt,divDays,multOverride=null,roundHr=false)=>{
-      return ot.reduce((s,o)=>{
-        const r=multOverride!==null?multOverride:o.rate;
-        let hr=(baseAmt/divDays)/hpd;
-        if(roundHr)hr=r3(hr);
-        return s+(hr*o.hrs*r);
-      },0);
-    };
+    const calcOt=(baseAmt,divDays,multOverride=null,roundHr=false)=>
+      ot.reduce((s,o)=>{const r=multOverride!==null?multOverride:o.rate;let hr=(baseAmt/divDays)/hpd;if(roundHr)hr=r3(hr);return s+(hr*o.hrs*r);},0)
+      +(((baseAmt/divDays)/hpd)*(multOverride!==null?multOverride:(setup.rN||1.25))*c.extraHrs);
 
-    const otVariants=[
-      {k:'ot-basic',lbl:'احتساب الإضافي على الأساسي فقط بدل المرجعي',val:calcOt(basic,days),w:20,warn:true,baseAmt:basic,divDays:days,rateOv:null,roundHr:false},
-      {k:'ot-gross',lbl:'احتساب الإضافي على إجمالي الراتب الثابت',val:calcOt(gross,days),w:15,warn:false,baseAmt:gross,divDays:days,rateOv:null,roundHr:false},
-      {k:'ot-30',lbl:`قسمة الأجر اليومي للإضافي على 30 يوم بدل ${days} يوم`,val:calcOt(ref,30),w:20,warn:true,baseAmt:ref,divDays:30,rateOv:null,roundHr:false},
-      {k:'ot-30-rnd',lbl:`قسمة الإضافي على 30 يوم + تقريب أجر الساعة`,val:calcOt(ref,30,null,true),w:18,warn:true,baseAmt:ref,divDays:30,rateOv:null,roundHr:true},
-      {k:'ot-dim',lbl:`قسمة الإضافي على أيام الشهر (${dim} يوم)`,val:calcOt(ref,dim),w:18,warn:true,baseAmt:ref,divDays:dim,rateOv:null,roundHr:false},
-      {k:'ot-basic-30',lbl:'الإضافي على الأساسي فقط + القسمة على 30 يوم',val:calcOt(basic,30),w:18,warn:true,baseAmt:basic,divDays:30,rateOv:null,roundHr:false},
-      {k:'ot-rate1',lbl:'حساب الإضافي بسعر الساعة العادية (معامل 1.0)',val:calcOt(ref,days,1),w:15,warn:true,baseAmt:ref,divDays:days,rateOv:1,roundHr:false}
-    ];
-
-    otVariants.forEach(v=>{
-      const otDiff=otT-v.val;
-      if(otDiff>0.0005){
-        const rem=Math.abs(gap-otDiff);
-        pushCandidate(
-          v.k,v.lbl,
-          `الإضافي المحسوب وفق هذا الأساس = ${fmt(v.val)} (فرق الإضافي ${fmt(otDiff)})`,
-          rem,v.w,v.warn,
-          buildCalcLines('ot-var',{...v,altOt:v.val,delta:otDiff})
-        );
-      }
+    [
+      {k:'ot-basic',lbl:'احتساب الإضافي على الأساسي فقط بدل المرجعي',val:calcOt(basic,days),w:20,warn:true,baseAmt:basic,divDays:days,roundHr:false},
+      {k:'ot-gross',lbl:'احتساب الإضافي على إجمالي الراتب الثابت',val:calcOt(gross,days),w:15,warn:false,baseAmt:gross,divDays:days,roundHr:false},
+      {k:'ot-30',lbl:`قسمة الأجر اليومي للإضافي على 30 يوم بدل ${days} يوم`,val:calcOt(ref,30),w:20,warn:true,baseAmt:ref,divDays:30,roundHr:false},
+      {k:'ot-30-rnd',lbl:'قسمة الإضافي على 30 يوم + تقريب أجر الساعة',val:calcOt(ref,30,null,true),w:18,warn:true,baseAmt:ref,divDays:30,roundHr:true},
+      {k:'ot-dim',lbl:`قسمة الإضافي على أيام الشهر (${md.dim} يوم)`,val:calcOt(ref,md.dim),w:18,warn:true,baseAmt:ref,divDays:md.dim,roundHr:false},
+      {k:'ot-rate1',lbl:'حساب الإضافي بسعر الساعة العادية (معامل 1.0)',val:calcOt(ref,days,1),w:15,warn:true,baseAmt:ref,divDays:days,roundHr:false}
+    ].forEach(v=>{
+      const od=otT-v.val;
+      if(od>0.0005)pushCandidate(v.k,v.lbl,`الإضافي البديل = ${fmt(v.val)} (فرق ${fmt(od)})`,Math.abs(gap-od),v.w,v.warn,buildCalcLines('ot-var',{...v,altOt:v.val,delta:od}),'سياسة احتساب الإضافي المعتمدة');
     });
 
     ot.forEach(o=>{
       if(o.ph>0 && o.hrs>0){
         const phRnd=r3(o.ph);
         for(let h=0.25;h<=o.hrs;h+=0.25){
-          const isWhole=Number.isInteger(h);
-          const isHalf=Number.isInteger(h*2);
-          const w=isWhole?20:(isHalf?15:10);
-
+          const w=Number.isInteger(h)?20:(Number.isInteger(h*2)?15:10);
           const valRaw=o.ph*h;
-          pushCandidate(
-            `ot-cut-${o.k}-${h}`,
-            `خصم أو عدم احتساب ${h} ساعة من ${o.n}`,
-            `${h} ساعة × ${fmt(o.ph)} (سعر ساعة ${o.n}) = ${fmt(valRaw)}`,
-            Math.abs(gap-valRaw),w,false,
-            buildCalcLines('ot-cut',{otName:o.n,hrs:o.hrs,rate:o.rate,ph:o.ph,cutHrs:h,delta:valRaw})
-          );
-
+          pushCandidate(`ot-cut-${o.k}-${h}`,`خصم أو عدم احتساب ${h} ساعة من ${o.n}`,`${h} س × ${fmt(o.ph)} = ${fmt(valRaw)}`,Math.abs(gap-valRaw),w,false,buildCalcLines('ot-cut',{otName:o.n,ph:o.ph,cutHrs:h,delta:valRaw}),'شيت الإضافي المعتمد');
           const valRnd=phRnd*h;
-          if(Math.abs(valRaw-valRnd)>0.0005){
-            pushCandidate(
-              `ot-cut-rnd-${o.k}-${h}`,
-              `خصم ${h} ساعة من ${o.n} (بسعر ساعة مقرّب)`,
-              `${h} ساعة × ${fmt(phRnd)} = ${fmt(valRnd)}`,
-              Math.abs(gap-valRnd),w-1,false,
-              buildCalcLines('ot-cut',{otName:o.n,hrs:o.hrs,rate:o.rate,ph:phRnd,cutHrs:h,delta:valRnd})
-            );
-          }
+          if(Math.abs(valRaw-valRnd)>0.0005)pushCandidate(`ot-cut-rnd-${o.k}-${h}`,`خصم ${h} ساعة من ${o.n} (ساعة مقرّبة)`,`${h} س × ${fmt(phRnd)} = ${fmt(valRnd)}`,Math.abs(gap-valRnd),w-1,false,buildCalcLines('ot-cut',{otName:o.n,ph:phRnd,cutHrs:h,delta:valRnd}),'شيت الإضافي المعتمد');
         }
       }
     });
@@ -871,148 +471,61 @@ function analyze(ctx){
     ...(ref!==basic?[{id:'basic',label:'الراتب الأساسي فقط',amt:basic,d:basic/days,h:(basic/days)/hpd}]:[]),
     ...(gross!==ref?[{id:'gross',label:'الإجمالي العام',amt:gross,d:gross/days,h:(gross/days)/hpd}]:[])
   ];
-
   const atomicCandidates=[];
 
   bases.forEach(b=>{
     if(b.d<=0)return;
     for(let mult=0.5;mult<=10;mult+=0.5){
-      const val=b.d*mult;
-      const unit=mult===0.5?'نصف يوم':mult===1?'يوم واحد':`${mult} يوم`;
-      pushCandidate(
-        `day-${b.id}-${mult}`,
-        `${short?'خصم':'إضافة'} ${unit} من ${b.label}`,
-        `قيمة ${unit} (${fmt(b.d)}/يوم) = ${fmt(val)}`,
-        Math.abs(gap-val),20,false,
-        buildCalcLines('day',{baseLbl:b.label,baseAmt:b.amt,dVal:b.d,mult,unit,delta:val})
-      );
-      if(short && val<gap && Math.abs(gap-val)<gap){
-        atomicCandidates.push({lbl:`${short?'خصم':'إضافة'} ${unit} (${b.label})`,val});
-      }
+      const val=b.d*mult, unit=mult===0.5?'نصف يوم':mult===1?'يوم واحد':`${mult} يوم`;
+      pushCandidate(`day-${b.id}-${mult}`,`${short?'خصم':'إضافة'} ${unit} (${b.label})`,`${fmt(val)}`,Math.abs(gap-val),20,false,buildCalcLines('day',{baseLbl:b.label,baseAmt:b.amt,dVal:b.d,mult,unit,delta:val}),'كشف البصمة / قرار الخصم');
+      if(short && val<gap)atomicCandidates.push({lbl:`${short?'خصم':'إضافة'} ${unit} (${b.label})`,val});
     }
-
     for(let hrs=0.25;hrs<=12;hrs+=0.25){
       if(hrs===hpd||hrs===hpd/2)continue;
-      const isWhole=Number.isInteger(hrs);
-      const isHalf=Number.isInteger(hrs*2);
-      const w=isWhole?18:(isHalf?15:10);
-
+      const isHalf=Number.isInteger(hrs*2), w=Number.isInteger(hrs)?18:(isHalf?15:10);
       const val=b.h*hrs;
-      pushCandidate(
-        `hr-${b.id}-${hrs}`,
-        `${short?'خصم':'إضافة'} ${hrs} ساعة عمل من ${b.label}`,
-        `قيمة ${hrs} ساعة (${fmt(b.h)}/ساعة) = ${fmt(val)}`,
-        Math.abs(gap-val),w,false,
-        buildCalcLines('hr',{baseLbl:b.label,baseAmt:b.amt,hRaw:b.h,hUse:b.h,hrs,rnd:false,delta:val})
-      );
-
-      const hRnd=r3(b.h);
-      const valRnd=hRnd*hrs;
-      if(Math.abs(val-valRnd)>0.0005){
-        pushCandidate(
-          `hr-rnd-${b.id}-${hrs}`,
-          `${short?'خصم':'إضافة'} ${hrs} ساعة عمل من ${b.label} (ساعة مقرّبة)`,
-          `قيمة ${hrs} ساعة × ${fmt(hRnd)} = ${fmt(valRnd)}`,
-          Math.abs(gap-valRnd),w-1,false,
-          buildCalcLines('hr',{baseLbl:b.label,baseAmt:b.amt,hRaw:b.h,hUse:hRnd,hrs,rnd:true,delta:valRnd})
-        );
-      }
-
-      if(short && isHalf && val<gap && Math.abs(gap-val)<gap){
-        atomicCandidates.push({lbl:`${short?'خصم':'إضافة'} ${hrs} ساعة (${b.label})`,val});
-      }
+      pushCandidate(`hr-${b.id}-${hrs}`,`${short?'خصم':'إضافة'} ${hrs} ساعة (${b.label})`,`${fmt(val)}`,Math.abs(gap-val),w,false,buildCalcLines('hr',{baseLbl:b.label,hRaw:b.h,hUse:b.h,hrs,rnd:false,delta:val}),'سجل التأخير / شيت الإضافي');
+      const hRnd=r3(b.h), valRnd=hRnd*hrs;
+      if(Math.abs(val-valRnd)>0.0005)pushCandidate(`hr-rnd-${b.id}-${hrs}`,`${short?'خصم':'إضافة'} ${hrs} ساعة (${b.label} - مقرّب)`,`${fmt(valRnd)}`,Math.abs(gap-valRnd),w-1,false,buildCalcLines('hr',{baseLbl:b.label,hRaw:b.h,hUse:hRnd,hrs,rnd:true,delta:valRnd}),'سجل التأخير / شيت الإضافي');
+      if(short && isHalf && val<gap)atomicCandidates.push({lbl:`${short?'خصم':'إضافة'} ${hrs} ساعة (${b.label})`,val});
     }
-
     if(b.h>0 && gap<=b.h*4){
-      const perMin=b.h/60;
-      const mins=Math.round(gap/perMin);
-      if(mins>=1 && mins<=240 && mins%15!==0){
-        const minVal=mins*perMin;
-        pushCandidate(
-          `min-${b.id}-${mins}`,
-          `${short?'خصم تأخير':'إضافة'} ${mins} دقيقة متراكمة (${b.label})`,
-          `${mins} دقيقة × ${(perMin*1000).toFixed(2)} فلس/دقيقة = ${fmt(minVal)}`,
-          Math.abs(gap-minVal),10,false,
-          buildCalcLines('min',{baseLbl:b.label,hRaw:b.h,perMin,mins,delta:minVal})
-        );
-      }
+      const perMin=b.h/60, mins=Math.round(gap/perMin);
+      if(mins>=1 && mins<=240 && mins%15!==0)pushCandidate(`min-${b.id}-${mins}`,`${short?'خصم تأخير':'إضافة'} ${mins} دقيقة (${b.label})`,`${fmt(mins*perMin)}`,Math.abs(gap-mins*perMin),10,false,buildCalcLines('min',{baseLbl:b.label,perMin,mins,delta:mins*perMin}),'سجل البصمة التفصيلي');
     }
   });
 
   if(short){
     al.forEach((r,idx)=>{
       if(r.v<=0)return;
-      pushCandidate(
-        `alw-full-${idx}`,
-        `عدم صرف أو خصم كامل: ${r.n}`,
-        `قيمة البند: ${fmt(r.v)}`,
-        Math.abs(gap-r.v),15,true,
-        buildCalcLines('alw-full',{name:r.n,delta:r.v})
-      );
-      if(r.v<gap){
-        atomicCandidates.push({lbl:`عدم صرف ${r.n}`,val:r.v});
-      }
+      pushCandidate(`alw-full-${idx}`,`عدم صرف أو خصم كامل: ${r.n}`,`${fmt(r.v)}`,Math.abs(gap-r.v),15,true,buildCalcLines('alw-full',{name:r.n,delta:r.v}),'اعتماد البدلات الشهري');
+      if(r.v<gap)atomicCandidates.push({lbl:`عدم صرف ${r.n}`,val:r.v});
       [0.1,0.2,0.25,0.5].forEach(frac=>{
         const part=r.v*frac;
-        if(part>0.001){
-          pushCandidate(
-            `alw-part-${idx}-${frac}`,
-            `خصم ${Math.round(frac*100)}% من ${r.n}`,
-            `${Math.round(frac*100)}% × ${fmt(r.v)} = ${fmt(part)}`,
-            Math.abs(gap-part),10,false,
-            buildCalcLines('alw-part',{name:r.n,alwAmt:r.v,frac,pct:Math.round(frac*100),delta:part})
-          );
-        }
+        if(part>0.001)pushCandidate(`alw-part-${idx}-${frac}`,`خصم ${Math.round(frac*100)}% من ${r.n}`,`${fmt(part)}`,Math.abs(gap-part),10,false,buildCalcLines('alw-part',{name:r.n,alwAmt:r.v,pct:Math.round(frac*100),delta:part}),'اعتماد البدلات الشهري');
       });
     });
-    ot.forEach(o=>{
-      if(o.v>0.001 && o.v<gap)atomicCandidates.push({lbl:`عدم احتساب ${o.n}`,val:o.v});
-    });
+    ot.forEach(o=>{if(o.v>0.001 && o.v<gap)atomicCandidates.push({lbl:`عدم احتساب ${o.n}`,val:o.v});});
   }else{
-    de.forEach((r,idx)=>{
-      if(r.v>0.001){
-        pushCandidate(
-          `ded-skip-${idx}`,
-          `عدم تطبيق خصم مسجّل: ${r.n}`,
-          `قيمة البند: ${fmt(r.v)}`,
-          Math.abs(gap-r.v),15,false,
-          buildCalcLines('ded-skip',{name:r.n,delta:r.v})
-        );
-      }
-    });
+    de.forEach((r,idx)=>{if(r.v>0.001)pushCandidate(`ded-skip-${idx}`,`عدم تطبيق خصم مسجّل: ${r.n}`,`${fmt(r.v)}`,Math.abs(gap-r.v),15,false,buildCalcLines('ded-skip',{name:r.n,delta:r.v}),'كشف الاستقطاعات والسلف');});
   }
 
   [['الراتب الأساسي',basic,'basic'],['إجمالي الأساسي وما يُحتسب معه',ref,'ref'],['الإجمالي العام',gross,'gross']].forEach(([lbl,base,bid])=>{
     if(base<=0)return;
-    const pct=(gap/base)*100;
-    const cleanPct=Math.round(pct*2)/2;
+    const cleanPct=Math.round(((gap/base)*100)*2)/2;
     if(cleanPct>=0.5 && cleanPct<=25){
       const val=base*(cleanPct/100);
-      pushCandidate(
-        `pct-${bid}-${cleanPct}`,
-        `${short?'استقطاع':'زيادة'} بنسبة ${cleanPct}% من ${lbl}`,
-        `${cleanPct}% × ${fmt(base)} = ${fmt(val)}`,
-        Math.abs(gap-val),12,false,
-        buildCalcLines('pct',{baseLbl:lbl,baseAmt:base,cleanPct,delta:val})
-      );
+      pushCandidate(`pct-${bid}-${cleanPct}`,`${short?'استقطاع':'زيادة'} ${cleanPct}% من ${lbl}`,`${fmt(val)}`,Math.abs(gap-val),12,false,buildCalcLines('pct',{baseLbl:lbl,baseAmt:base,cleanPct,delta:val}),'قرار استقطاع / تسوية');
     }
   });
 
   if(short && atomicCandidates.length>=2){
     for(let i=0;i<atomicCandidates.length;i++){
       for(let j=i+1;j<atomicCandidates.length;j++){
-        const a=atomicCandidates[i],b=atomicCandidates[j];
-        const sum=a.val+b.val;
-        const rem=Math.abs(gap-sum);
+        const a=atomicCandidates[i], b=atomicCandidates[j], sum=a.val+b.val, rem=Math.abs(gap-sum);
         if(rem<=0.01){
           const key=[a.lbl,b.lbl].sort().join('||');
-          pushCandidate(
-            `comp-${key}`,
-            `سبب مركّب: ${a.lbl} + ${b.lbl}`,
-            `مجموع البندين = ${fmt(sum)}`,
-            rem,0,false,
-            buildCalcLines('comp',{aLbl:a.lbl,aVal:a.val,bLbl:b.lbl,bVal:b.val,delta:sum})
-          );
+          pushCandidate(`comp-${key}`,`سبب مركّب: ${a.lbl} + ${b.lbl}`,`مجموع البندين = ${fmt(sum)}`,rem,0,false,buildCalcLines('comp',{aLbl:a.lbl,aVal:a.val,bLbl:b.lbl,bVal:b.val,delta:sum}),'Payslip + شيت الإضافي + قيد التسوية');
         }
       }
     }
@@ -1021,62 +534,165 @@ function analyze(ctx){
   candidates.sort((a,b)=>(b.score-a.score)||(a.rem-b.rem));
 
   if(!candidates.length){
-    const hints=[];
-    if(daily>0) hints.push(`يعادل ${(gap/daily).toFixed(2)} يوم من الأساسي وما يُحتسب معه`);
-    if(basic>0) hints.push(`أو ${(gap/(basic/days)).toFixed(2)} يوم من الأساسي فقط`);
-    if(hourly>0) hints.push(`أو ${(gap/hourly).toFixed(2)} ساعة عمل عادية`);
-    $('analysis').innerHTML=`<div class="hit warn"><b>لم يتم العثور على مطابقة مباشرة ضمن القواعد الحالية</b><br><span class="note">الفارق (${fmt(gap)}) ${hints.join(' — ')}. قد يكون خصم تأخير متدرج أو تسوية إجازات أو تعديل يدوي في كشف الرواتب.</span></div>`;
-    return;
+    const approxDays=(gap/Math.max(0.001,daily)).toFixed(2);
+    containerEl.innerHTML=`<div class="hit warn"><b>لم يتم العثور على مطابقة مباشرة</b><br><span class="note">الفارق (${fmt(gap)}) ≈ ${approxDays} يوم مرجع.</span></div>`;
+    return{top:`فجوة غير مطابقة (~${approxDays} يوم مرجع)`,doc:'Payslip + شيت الإضافي + قيد التسوية'};
   }
 
   const top=candidates[0];
-  const strongRest=candidates.slice(1).filter(c=>c.tier!=='approx');
-  const approxRest=candidates.slice(1).filter(c=>c.tier==='approx');
+  const strongRest=candidates.slice(1).filter(x=>x.tier!=='approx');
+  const approxRest=candidates.slice(1).filter(x=>x.tier==='approx');
 
   const renderCard=(it,isTop=false)=>{
     const bCls=it.tier==='exact'?'hi':(it.tier==='close'?'mid':'');
-    const stepsHtml=(it.calcLines&&it.calcLines.length)
-      ?`<div class="calc-steps"><b>خطوات الآلة الحاسبة:</b>${it.calcLines.map(ln=>`<div>${esc(ln)}</div>`).join('')}</div>`
-      :'';
-    return `<div class="hit${isTop?' top':''}${it.tier==='exact'?' exact':''}${it.warn?' warn':''}">
+    return `<div class="hit${isTop?' top':''}${it.warn?' warn':''}">
       <b>${esc(it.title)}</b> <span class="badge ${bCls}">${esc(it.badgeText)}</span><br>
-      <span class="note">${esc(it.detail)}</span>
-      ${stepsHtml}
+      <span class="note">${esc(it.detail)} • المستند: ${esc(it.doc)}</span>
+      ${it.calcLines?.length?`<div class="calc-steps"><b>خطوات الآلة الحاسبة:</b>${it.calcLines.map(ln=>`<div>${esc(ln)}</div>`).join('')}</div>`:''}
     </div>`;
   };
 
   let html=`<h3>الاحتمال الأكبر (الأرجح)</h3>`+renderCard(top,true);
-
   if(strongRest.length){
-    html+=`<h3>احتمالات أخرى قوية ومرتبة حسب الأولوية <span class="badge">${strongRest.length}</span></h3>`+
-      strongRest.slice(0,6).map(c=>renderCard(c,false)).join('');
+    html+=`<h3>احتمالات أخرى قوية ومرتبة حسب الأولوية <span class="badge">${strongRest.length}</span></h3>`+strongRest.slice(0,12).map(x=>renderCard(x,false)).join('');
   }
-
   if(approxRest.length){
     html+=`<div class="tools no-print"><button type="button" class="ghost mini" id="toggleApproxBtn">عرض الاحتمالات التقريبية الأضعف (${approxRest.length})</button></div>
-    <div id="approxList" class="hidden">${approxRest.slice(0,8).map(c=>renderCard(c,false)).join('')}</div>`;
+    <div id="approxList" class="hidden">${approxRest.slice(0,12).map(x=>renderCard(x,false)).join('')}</div>`;
   }
-
-  $('analysis').innerHTML=html;
+  containerEl.innerHTML=html;
 
   const tBtn=$('toggleApproxBtn');
   if(tBtn){
     tBtn.onclick=()=>{
-      const box=$('approxList');
-      const hidden=box.classList.toggle('hidden');
-      tBtn.textContent=hidden?`عرض الاحتمالات التقريبية الأضعف (${approxRest.length})`:'إخفاء الاحتمالات التقريبية الأضعف';
+      const box=$('approxList'), h=box.classList.toggle('hidden');
+      tBtn.textContent=h?`عرض الاحتمالات التقريبية الأضعف (${approxRest.length})`:'إخفاء الاحتمالات التقريبية الأضعف';
     };
   }
+  return{top:top.rem<=0.002?top.title:`${top.title} (باقي ${fmt(top.rem)})`,doc:top.doc};
 }
 
-function runReset(){if(!confirm('مسح كل البيانات المحفوظة؟'))return;try{localStorage.removeItem(KEY)}catch(e){}$('alw').innerHTML='';$('ded').innerHTML='';ids.forEach(i=>{const el=$(i);el.value=el.defaultValue});load();calendar();update();goStep(1,false)}
-$('reset').onclick=runReset;
-$('reset2').onclick=runReset;
-document.addEventListener('input',e=>{
-  if(e.target.id==='month'||e.target.id==='year')calendar();
-  update();
+function render(){
+  const c=calc();
+  $('kRef').textContent=fmt(c.ref);$('kDue').textContent=fmt(c.due);$('kExp').textContent=fmt(c.exp);
+  $('kDiff').textContent=c.hasRec?fmt(c.diff):'—';
+  $('kDiff').className=!c.hasRec?'':c.diff<-.0005?'neg':c.diff>.0005?'pos':'';
+  $('bExp').textContent=fmt(c.exp);
+  $('bRec').textContent=c.hasRec?fmt(c.rec):'—';
+  $('bDiff').textContent=c.hasRec?fmt(c.diff):'—';
+  $('bDiff').className=!c.hasRec?'':c.diff<-.0005?'neg':c.diff>.0005?'pos':'';
+
+  $('breakdown').innerHTML=[
+    ['الأساسي + البدلات المضافة (مرجع)',fmt(c.ref)],
+    ['بدلات خارج الأساسي',fmt(c.excl)],
+    ['الإضافي المتوقع (شامل الإضافي اليدوي)',fmt(c.otTotal)],
+    ['الخصومات الثابتة + غياب الشهر',`- ${fmt(c.due)}`],
+    ['<b>الصافي المتوقع</b>',`<b>${fmt(c.exp)}</b>`]
+  ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+  $('diagSummary').innerHTML=!c.hasRec?'':Math.abs(c.diff)<0.0005?'':
+    `<div class="note ${c.diff<0?'neg':'pos'}" style="font-weight:700">${c.diff<0?'يوجد نقص غير مفسّر قدره ':'يوجد زيادة قدرها '}${fmt(Math.abs(c.diff))}</div>`;
+
+  LAST_HR=runFullDiagnosis(c,$('analysis'));
+  renderHr();
+}
+
+function hrText(){
+  const rows=Object.values(ledger).sort((a,b)=>a.key.localeCompare(b.key));
+  const claims=rows.filter(r=>r.hasRec && Math.abs(r.diff)>=0.010);
+  const rounding=rows.filter(r=>r.hasRec && Math.abs(r.diff)>0.0005 && Math.abs(r.diff)<0.010);
+  const claimSum=claims.reduce((s,r)=>s+r.diff,0);
+  return[
+    `كشف مراجعة راتب — ${setup.empName||'موظف'} (${setup.empId||'-'})`,
+    `المرجع: ${setup.days} يوم / ${setup.hpd} س | إجمالي المطالبات: ${fmt(claimSum)}`,
+    ...(claims.length?claims.map(r=>`- ${r.label} [${r.slipRef||'-'} | ${r.payDate||'-'}]: متوقع ${fmt(r.exp)} | مستلم ${fmt(r.rec)} | فرق ${fmt(r.diff)} | ${r.diagTop} | مطلوب: ${r.diagDoc}${r.note?' | '+r.note:''}`):['لا توجد فروقات جوهرية تستدعي مطالبة.']),
+    ...(rounding.length?['فروق تقريب مستبعدة: '+rounding.map(r=>`${r.label} (${fmt(r.diff)})`).join('، ')]:[]),
+    'يرجى الإفادة بالاعتماد أو إرفاق المستند المحاسبي.'
+  ].join('\n');
+}
+
+function renderHr(){
+  const rows=Object.values(ledger).sort((a,b)=>a.key.localeCompare(b.key));
+  const claims=rows.filter(r=>r.hasRec && Math.abs(r.diff)>=0.010);
+  const rounding=rows.filter(r=>r.hasRec && Math.abs(r.diff)>0.0005 && Math.abs(r.diff)<0.010);
+  const net=claims.reduce((s,r)=>s+r.diff,0);
+  $('hrLetter').innerHTML=`
+    <div style="display:flex;justify-content:space-between;border-bottom:2px solid #0f172a;padding-bottom:8px">
+      <div><b>كشف مراجعة فروقات الرواتب</b><div class="note">إلى: إدارة الموارد البشرية / الرواتب</div></div>
+      <div class="note">التاريخ: ${new Date().toISOString().slice(0,10)}</div>
+    </div>
+    <div class="hr-meta">
+      <div><b>الاسم:</b> ${esc(setup.empName||'—')}</div>
+      <div><b>الرقم الوظيفي:</b> ${esc(setup.empId||'—')}</div>
+      <div><b>المسمى:</b> ${esc(setup.empRole||'—')}</div>
+      <div><b>القسم:</b> ${esc(setup.empDept||'—')}</div>
+    </div>
+    <table>
+      <thead><tr><th>الشهر / المرجع</th><th>المتوقع</th><th>المستلم</th><th>الفرق</th><th>التشخيص</th><th>المستند المطلوب</th></tr></thead>
+      <tbody>${claims.length?claims.map(r=>`<tr>
+        <td><b>${esc(r.label)}</b><div class="note">${esc(r.slipRef||'بدون مرجع')}${r.payDate?' • '+esc(r.payDate):''}${r.note?' • '+esc(r.note):''}</div></td>
+        <td>${fmt(r.exp)}</td><td>${fmt(r.rec)}</td>
+        <td class="${r.diff<0?'neg':'pos'}">${fmt(r.diff)}</td>
+        <td>${esc(r.diagTop)}</td><td>${esc(r.diagDoc)}</td>
+      </tr>`).join(''):'<tr><td colspan="6">لا توجد فروقات جوهرية تستدعي مطالبة.</td></tr>'}</tbody>
+    </table>
+    ${rounding.length?`<p class="note">فروق تقريب مستبعدة من المطالبة: ${rounding.map(r=>`${r.label} (${fmt(r.diff)})`).join('، ')}</p>`:''}
+    <p style="font-weight:800">صافي المطالبات: <span class="${net<0?'neg':'pos'}">${fmt(net)}</span></p>
+    <div class="hr-sign"><div>توقيع الموظف</div><div>اعتماد HR والختم</div></div>`;
+}
+
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+  ['home','annual','setup'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
+  if(b.dataset.tab==='setup')fillSetup();
+  if(b.dataset.tab==='annual')renderHr();
 });
-load();calendar();update();goStep(1,false);
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.preset==='alw'){setup.alw.push({n:b.dataset.name,v:0,i:b.dataset.inc==='1'});renderList('alwList',setup.alw,true);}
+  else{setup.ded.push({n:b.dataset.name,v:0});renderList('dedList',setup.ded,false);}
+});
+$('goHrBtn').onclick=()=>document.querySelector('[data-tab="annual"]').click();
+$('addAlwBtn').onclick=()=>{setup.alw.push({n:'بدل جديد',v:0,i:false});renderList('alwList',setup.alw,true)};
+$('addDedBtn').onclick=()=>{setup.ded.push({n:'خصم جديد',v:0});renderList('dedList',setup.ded,false)};
+$('saveSetupBtn').onclick=()=>{readSetup();render();document.querySelector('[data-tab="home"]').click()};
+$('autoDaysBtn').onclick=()=>{['dN','dF','dH'].forEach(id=>$(id).value='');render()};
+$('saveBtn').onclick=()=>{
+  const c=calc(), key=`${c.y}-${String(c.m+1).padStart(2,'0')}`;
+  ledger[key]={
+    key, label:`${MONTHS[c.m]} ${c.y}`,
+    payDate:$('payDate').value||'', slipRef:$('slipRef').value.trim(), note:$('noteInp').value.trim(),
+    absDays:c.absDays, extraOtHrs:c.extraOtHrs, md:c.md, rawRec:$('recInp').value,
+    hasRec:c.hasRec, exp:r3(c.exp), rec:c.hasRec?r3(c.rec):null, diff:c.hasRec?r3(c.diff):null,
+    diagTop:LAST_HR.top, diagDoc:LAST_HR.doc
+  };
+  localStorage.setItem(KEY_L,JSON.stringify(ledger));
+  $('msg').textContent=`تم حفظ ${MONTHS[c.m]} ${c.y}`;
+  renderHr();
+};
+$('syncLedgerBtn').onclick=()=>{
+  let updated=0;
+  const tmp=document.createElement('div');
+  Object.keys(ledger).forEach(k=>{
+    const r=ledger[k];
+    if(!r.md)return;
+    const c=calc({y:+k.slice(0,4),m:+k.slice(5,7)-1,md:r.md,absDays:r.absDays||0,extraOtHrs:r.extraOtHrs||0,rawRec:r.rawRec??''});
+    const d=runFullDiagnosis(c,tmp);
+    ledger[k]={...r,hasRec:c.hasRec,exp:r3(c.exp),rec:c.hasRec?r3(c.rec):null,diff:c.hasRec?r3(c.diff):null,diagTop:d.top,diagDoc:d.doc};
+    updated++;
+  });
+  localStorage.setItem(KEY_L,JSON.stringify(ledger));
+  renderHr();
+  $('hrMsg').textContent=`تمت مزامنة ${updated} لقطة مع الثوابت الحالية.`;
+};
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(hrText());$('hrMsg').textContent='تم النسخ.'}catch{$('hrMsg').textContent='تعذر النسخ.'}};
+$('waBtn').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(hrText()),'_blank');
+['mSel','ySel','recInp','absDays','extraOtHrs','payDate','slipRef','noteInp','dN','dF','dH'].forEach(id=>{
+  $(id).addEventListener('input',()=>{if(id==='mSel'||id==='ySel')calendar();render();});
+});
+
+$('mSel').value=new Date().getMonth();
+$('ySel').value=new Date().getFullYear();
+calendar();
+render();
 </script>
 </body>
 </html>
