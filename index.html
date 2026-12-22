@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>كاشف راتبي — النسخة المدمجة الكاملة</title>
+<title>كاشف راتبي — النسخة المطوّرة الكاملة</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
 :root{
@@ -29,6 +29,7 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--accent);font-weight:800}
 button{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:#06201e}
 button.ghost{background:var(--soft);color:var(--accent);border:1px solid var(--line)}
 button.mini{padding:6px 10px;font-size:12px}
+button.danger{background:transparent;color:var(--red);border:1px solid rgba(220,38,38,.35)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0;box-shadow:var(--shadow)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
@@ -39,6 +40,7 @@ input,select{width:100%;padding:10px 11px;border:1px solid var(--line);border-ra
 .kpi strong{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
 .neg{color:var(--red)!important} .pos{color:var(--green)!important}
 .note{color:var(--muted);font-size:13px}
+.tafqeet{margin-top:6px;font-size:12.5px;color:var(--accent-2);font-weight:700}
 .hidden{display:none}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;font-size:13.5px;vertical-align:top}
@@ -81,11 +83,12 @@ td:last-child,th:last-child{text-align:left}
   <div class="top no-print">
     <div>
       <h1>كاشف راتبي</h1>
-      <div class="note">تشخيص مركّب كامل • تقويم الكويت • لقطة محفوظة • خطاب HR جاهز</div>
+      <div class="note">تشخيص مركّب كامل • تقويم الكويت • تفقيط عربي • تسوية وإجازات • تقرير سنوي وخطاب HR</div>
     </div>
     <div class="tabs">
       <button class="ghost" data-tab="home">الشهر</button>
-      <button class="ghost" data-tab="annual">السجل والخطاب</button>
+      <button class="ghost" data-tab="settlement">الإجازات والتسوية</button>
+      <button class="ghost" data-tab="annual">التقرير السنوي والخطاب</button>
       <button class="ghost" data-tab="setup">ثوابتي</button>
     </div>
   </div>
@@ -112,6 +115,7 @@ td:last-child,th:last-child{text-align:left}
         <div><label>أيام العطلات (تجاوز)</label><input id="dH" type="number" min="0"></div>
         <div class="tools" style="margin-top:18px">
           <button class="ghost mini" type="button" id="autoDaysBtn">أيام تلقائية</button>
+          <button class="ghost mini" type="button" id="clearMonthInputsBtn">تصفير الحقول</button>
         </div>
       </div>
 
@@ -126,9 +130,12 @@ td:last-child,th:last-child{text-align:left}
         <div class="kpi"><small>الصافي المتوقع</small><strong id="kExp">0.000</strong></div>
         <div class="kpi"><small>الفرق</small><strong id="kDiff">—</strong></div>
       </div>
+      <div id="tafqeetExp" class="tafqeet"></div>
+
       <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <button id="saveBtn">حفظ لقطة الشهر</button>
-        <button class="ghost" id="goHrBtn">فتح خطاب HR</button>
+        <button class="danger mini" type="button" id="delSnapBtn">حذف لقطة الشهر</button>
+        <button class="ghost" id="goHrBtn">فتح التقرير السنوي وخطاب HR</button>
         <span id="msg" class="note"></span>
       </div>
     </div>
@@ -140,15 +147,69 @@ td:last-child,th:last-child{text-align:left}
     </div>
   </section>
 
-  <!-- السجل والخطاب -->
+  <!-- الإجازات والتسوية -->
+  <section id="tab-settlement" class="hidden">
+    <div class="card">
+      <h3>حاسبة الإجازة السنوية والتسوية ونهاية الخدمة (قانون العمل الكويتي)</h3>
+      <div class="grid">
+        <div><label>سنوات الخدمة</label><input id="svcYears" type="number" step="0.5" min="0" value="1"></div>
+        <div><label>رصيد أيام الإجازة المستحقة</label><input id="lvDays" type="number" step="0.5" min="0" value="30"></div>
+        <div><label>أيام غير مدفوعة / تسوية منتصف الشهر</label><input id="unpaidDays" type="number" step="0.5" min="0" value="15"></div>
+        <div><label>أساس احتساب الإجازة</label>
+          <select id="lvBaseMode">
+            <option value="ref">المرجع (أساسي + بدلات داخلة)</option>
+            <option value="gross">الإجمالي الثابت (أساسي + كل البدلات)</option>
+            <option value="basic">الراتب الأساسي فقط</option>
+          </select>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>بدل الإجازة السنوية</small><strong id="kLvPay" class="pos">0.000</strong></div>
+        <div class="kpi"><small>خصم أيام غير مدفوعة</small><strong id="kUnpaidCut" class="neg">0.000</strong></div>
+        <div class="kpi"><small>صافي التسوية التقديرية</small><strong id="kSettleNet">0.000</strong></div>
+        <div class="kpi"><small>مكافأة نهاية الخدمة</small><strong id="kGratuity" class="pos">0.000</strong></div>
+      </div>
+      <div id="tafqeetSettle" class="tafqeet"></div>
+      <div id="settleSteps" class="calc-steps" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- التقرير السنوي والخطاب -->
   <section id="tab-annual" class="hidden">
     <div class="card no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <button onclick="window.print()">طباعة خطاب HR (A4)</button>
+      <button onclick="window.print()">طباعة التقرير والخطاب (A4)</button>
       <button class="ghost" id="syncLedgerBtn">مزامنة السجل مع الثوابت</button>
       <button class="ghost" id="waBtn">واتساب</button>
       <button class="ghost" id="copyBtn">نسخ النص</button>
       <span id="hrMsg" class="note"></span>
     </div>
+
+    <div class="card">
+      <h3 id="annualTitle">التقرير السنوي الشامل</h3>
+      <div class="kpis">
+        <div class="kpi"><small>الشهور المحفوظة</small><strong id="ySavedCount">0 / 12</strong></div>
+        <div class="kpi"><small>إجمالي المتوقع السنوي</small><strong id="yTotalExp">0.000</strong></div>
+        <div class="kpi"><small>إجمالي المستلم السنوي</small><strong id="yTotalRec">0.000</strong></div>
+        <div class="kpi"><small>صافي فروقات السنة</small><strong id="yTotalDiff">0.000</strong></div>
+      </div>
+      <div id="tafqeetAnnual" class="tafqeet"></div>
+      <div style="margin-top:12px;overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>الشهر</th>
+              <th>الحالة</th>
+              <th>المتوقع</th>
+              <th>المستلم</th>
+              <th>الفرق</th>
+              <th>التشخيص / المرجع</th>
+            </tr>
+          </thead>
+          <tbody id="annualTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="card hr-box" id="hrLetter"></div>
   </section>
 
@@ -196,7 +257,13 @@ td:last-child,th:last-child{text-align:left}
         <div><label>أعياد (س)</label><input id="hH" type="number" step="0.25"></div>
         <div><label>معامل أعياد</label><input id="rH" type="number" step="0.05"></div>
       </div>
-      <div style="margin-top:12px"><button id="saveSetupBtn">حفظ الثوابت</button></div>
+      <div class="tools" style="margin-top:12px">
+        <button id="saveSetupBtn">حفظ الثوابت</button>
+        <button class="ghost mini" type="button" id="exportBtn">تصدير نسخة JSON</button>
+        <button class="ghost mini" type="button" id="importBtn">استيراد نسخة JSON</button>
+        <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+        <span id="setupMsg" class="note"></span>
+      </div>
     </div>
   </section>
 
@@ -232,7 +299,7 @@ const fmt=n=>r3(n).toFixed(3)+' د.ك';
 const fmt4=n=>(Math.round((+n||0)*10000)/10000).toFixed(4);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone=o=>JSON.parse(JSON.stringify(o));
-const KEY_S='my-emp-sal-v2', KEY_L='my-emp-ledger-v2';
+const KEY_S='my-emp-sal-v2', KEY_L='my-emp-ledger-v2', KEY_T='my-emp-settle-v1';
 
 const DEFAULT_SETUP={
   empName:'',empId:'',empRole:'',empDept:'',
@@ -246,12 +313,57 @@ const DEFAULT_SETUP={
   ded:[],hN:0.5,rN:1.25,hF:8,rF:1.5,hH:0,rH:2
 };
 
+const DEFAULT_SETTLE={svcYears:1,lvDays:30,unpaidDays:15,lvBaseMode:'ref'};
+
 let setup=clone(DEFAULT_SETUP);
 try{const s=JSON.parse(localStorage.getItem(KEY_S)||'null');if(s)setup={...clone(DEFAULT_SETUP),...s};}catch(e){}
 let ledger={};
 try{ledger=JSON.parse(localStorage.getItem(KEY_L)||'{}')||{};}catch(e){}
+let settle=clone(DEFAULT_SETTLE);
+try{const st=JSON.parse(localStorage.getItem(KEY_T)||'null');if(st)settle={...clone(DEFAULT_SETTLE),...st};}catch(e){}
 let AUTO={N:0,F:0,H:0};
 let LAST_HR={top:'—',doc:'—'};
+
+function numberToArabicWords(amount){
+  const num=Math.abs(+amount||0);
+  const dinars=Math.floor(num);
+  const fils=Math.round((num-dinars)*1000);
+  const ones=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
+  const tens=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+  const teens=['عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+  const hundreds=['','مائة','مائتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];
+
+  function underThousand(n){
+    if(n===0)return '';
+    if(n<10)return ones[n];
+    if(n<20)return teens[n-10];
+    if(n<100){
+      const o=n%10, t=Math.floor(n/10);
+      return o?`${ones[o]} و${tens[t]}`:tens[t];
+    }
+    const h=Math.floor(n/100), rem=n%100;
+    return rem?`${hundreds[h]} و${underThousand(rem)}`:hundreds[h];
+  }
+
+  let dText='';
+  if(dinars===0){
+    dText='صفر دينار';
+  }else if(dinars===1){
+    dText='دينار واحد';
+  }else if(dinars===2){
+    dText='ديناران';
+  }else if(dinars<11){
+    dText=`${underThousand(dinars)} دنانير`;
+  }else{
+    dText=`${underThousand(dinars)} دينارًا`;
+  }
+
+  if(fils>0){
+    const fLabel=fils===1?'فلس واحد':fils===2?'فلسان':fils<11?`${fils} فلوس`:`${fils} فلسًا`;
+    return `${dText} و${fLabel} كويتي${dinars===0&&fils===1?'':'ة'}`;
+  }
+  return `${dText} كويتي${dinars===1?'':'ة'}`;
+}
 
 const F_DATES=['2025-03-30','2026-03-20','2027-03-09','2028-02-26','2029-02-14','2030-02-04','2031-01-24','2032-01-14','2033-01-03','2033-12-23','2034-12-12','2035-12-01'];
 const A_DATES=['2025-06-06','2026-05-27','2027-05-16','2028-05-05','2029-04-24','2030-04-13','2031-04-02','2032-03-22','2033-03-11','2034-03-01','2035-02-18'];
@@ -311,6 +423,20 @@ function readSetup(){
   localStorage.setItem(KEY_S,JSON.stringify(setup));
 }
 
+function fillSettle(){
+  $('svcYears').value=settle.svcYears??1;
+  $('lvDays').value=settle.lvDays??30;
+  $('unpaidDays').value=settle.unpaidDays??15;
+  $('lvBaseMode').value=settle.lvBaseMode||'ref';
+}
+function readSettle(){
+  settle.svcYears=Math.max(0,+($('svcYears').value)||0);
+  settle.lvDays=Math.max(0,+($('lvDays').value)||0);
+  settle.unpaidDays=Math.max(0,+($('unpaidDays').value)||0);
+  settle.lvBaseMode=$('lvBaseMode').value||'ref';
+  localStorage.setItem(KEY_T,JSON.stringify(settle));
+}
+
 function getDaysForMonth(y,m){
   const dim=new Date(y,m+1,0).getDate();
   const readOv=id=>$(id).value===''?null:Math.max(0,+$(id).value||0);
@@ -350,6 +476,44 @@ function calc(override=null){
   const rec=hasRec?(+rawRec||0):null;
   const diff=hasRec?(rec-exp):null;
   return{y,m,md,basic,ref,excl,grossBase,days,hpd,daily,hourly,ot,otAuto,extraOt,extraHrs,absDays,otTotal,absCost,dedFixed,gross,due,exp,hasRec,rec,diff,al};
+}
+
+function calcSettlement(c){
+  const yrs=settle.svcYears||0;
+  const lvDays=settle.lvDays||0;
+  const unpaidDays=settle.unpaidDays||0;
+  const mode=settle.lvBaseMode||'ref';
+  const baseAmt=mode==='basic'?c.basic:(mode==='gross'?c.grossBase:c.ref);
+  const modeLabel=mode==='basic'?'الراتب الأساسي':(mode==='gross'?'الإجمالي الثابت':'المرجع (أساسي + بدلات داخلة)');
+  const lvDaily=baseAmt/(c.days||26);
+  const lvPay=lvDaily*lvDays;
+  const unpaidCut=c.daily*unpaidDays;
+  const settleNet=lvPay-unpaidCut;
+
+  let gratMonths=0;
+  if(yrs>0){
+    const first5=Math.min(yrs,5);
+    const over5=Math.max(0,yrs-5);
+    gratMonths=(first5*0.5)+(over5*1);
+  }
+  const gratuity=c.ref*gratMonths;
+  return{yrs,lvDays,unpaidDays,modeLabel,baseAmt,lvDaily,lvPay,unpaidCut,settleNet,gratMonths,gratuity};
+}
+
+function renderSettlement(c){
+  const st=calcSettlement(c);
+  $('kLvPay').textContent=fmt(st.lvPay);
+  $('kUnpaidCut').textContent=fmt(st.unpaidCut);
+  $('kSettleNet').textContent=fmt(st.settleNet);
+  $('kSettleNet').className=st.settleNet<0?'neg':'pos';
+  $('kGratuity').textContent=fmt(st.gratuity);
+  $('tafqeetSettle').textContent=`تفقيط صافي التسوية: ${numberToArabicWords(st.settleNet)} • تفقيط نهاية الخدمة: ${numberToArabicWords(st.gratuity)}`;
+  $('settleSteps').innerHTML=`
+    <div><b>أساس الإجازة (${esc(st.modeLabel)}):</b> ${fmt(st.baseAmt)} ÷ ${c.days} = ${fmt4(st.lvDaily)} د.ك/يوم × ${st.lvDays} يوم = <b>${fmt(st.lvPay)}</b>.</div>
+    <div><b>خصم أيام غير مدفوعة:</b> ${st.unpaidDays} يوم × ${fmt4(c.daily)} د.ك/يوم = <b>${fmt(st.unpaidCut)}</b>.</div>
+    <div><b>صافي التسوية:</b> ${fmt(st.lvPay)} − ${fmt(st.unpaidCut)} = <b>${fmt(st.settleNet)}</b>.</div>
+    <div><b>مكافأة نهاية الخدمة (${st.yrs} سنة):</b> تعادل ${st.gratMonths} شهر مرجع (${fmt(c.ref)}) = <b>${fmt(st.gratuity)}</b>.</div>
+  `;
 }
 
 function runFullDiagnosis(c, containerEl){
@@ -572,6 +736,63 @@ function runFullDiagnosis(c, containerEl){
   return{top:top.rem<=0.002?top.title:`${top.title} (باقي ${fmt(top.rem)})`,doc:top.doc};
 }
 
+function renderAnnualReport(y){
+  $('annualTitle').textContent=`التقرير السنوي الشامل — سنة ${y}`;
+  let savedCount=0, sumExp=0, sumRec=0, sumDiff=0, hasAnyRec=false;
+  const rowsHtml=[];
+
+  for(let m=0;m<12;m++){
+    const key=`${y}-${String(m+1).padStart(2,'0')}`;
+    const recRow=ledger[key];
+    if(recRow){
+      savedCount++;
+      const expVal=+recRow.exp||0;
+      sumExp+=expVal;
+      const hasR=!!recRow.hasRec && recRow.rec!==null && recRow.rec!==undefined;
+      const recVal=hasR?(+recRow.rec||0):null;
+      const diffVal=hasR?(+recRow.diff||0):null;
+      if(hasR){
+        hasAnyRec=true;
+        sumRec+=recVal;
+        sumDiff+=diffVal;
+      }
+      let statusBadge='<span class="badge">محفوظ (بدون مستلم)</span>';
+      if(hasR){
+        if(Math.abs(diffVal)<0.0005)statusBadge='<span class="badge hi">مطابق</span>';
+        else if(Math.abs(diffVal)<0.010)statusBadge='<span class="badge">تقريب</span>';
+        else statusBadge='<span class="badge mid">عليه فرق</span>';
+      }
+      const diffClass=!hasR?'':diffVal<-0.0005?'neg':diffVal>0.0005?'pos':'';
+      const subInfo=[recRow.slipRef||'',recRow.payDate||'',recRow.diagTop||''].filter(Boolean).join(' • ');
+      rowsHtml.push(`<tr>
+        <td><b>${MONTHS[m]}</b></td>
+        <td>${statusBadge}</td>
+        <td>${fmt(expVal)}</td>
+        <td>${hasR?fmt(recVal):'—'}</td>
+        <td class="${diffClass}">${hasR?fmt(diffVal):'—'}</td>
+        <td>${esc(subInfo||'لقطة محفوظة')}</td>
+      </tr>`);
+    }else{
+      rowsHtml.push(`<tr>
+        <td><b>${MONTHS[m]}</b></td>
+        <td><span class="note">غير محفوظ</span></td>
+        <td class="note">—</td>
+        <td class="note">—</td>
+        <td class="note">—</td>
+        <td class="note">لم تُحفظ لقطة بعد</td>
+      </tr>`);
+    }
+  }
+
+  $('ySavedCount').textContent=`${savedCount} / 12`;
+  $('yTotalExp').textContent=fmt(sumExp);
+  $('yTotalRec').textContent=hasAnyRec?fmt(sumRec):'—';
+  $('yTotalDiff').textContent=hasAnyRec?fmt(sumDiff):'—';
+  $('yTotalDiff').className=!hasAnyRec?'':sumDiff<-0.0005?'neg':sumDiff>0.0005?'pos':'';
+  $('tafqeetAnnual').textContent=`تفقيط إجمالي المتوقع السنوي: ${numberToArabicWords(sumExp)}${hasAnyRec?` • تفقيط صافي الفروق السنوية: ${numberToArabicWords(sumDiff)} (${sumDiff<0?'نقص':'زيادة'})`:''}`;
+  $('annualTableBody').innerHTML=rowsHtml.join('');
+}
+
 function render(){
   const c=calc();
   $('kRef').textContent=fmt(c.ref);$('kDue').textContent=fmt(c.due);$('kExp').textContent=fmt(c.exp);
@@ -581,6 +802,9 @@ function render(){
   $('bRec').textContent=c.hasRec?fmt(c.rec):'—';
   $('bDiff').textContent=c.hasRec?fmt(c.diff):'—';
   $('bDiff').className=!c.hasRec?'':c.diff<-.0005?'neg':c.diff>.0005?'pos':'';
+
+  const diffTafqeet=c.hasRec?` • تفقيط الفرق: ${numberToArabicWords(c.diff)} (${c.diff<0?'نقص':'زيادة'})`:'';
+  $('tafqeetExp').textContent=`تفقيط الصافي المتوقع: ${numberToArabicWords(c.exp)}${diffTafqeet}`;
 
   $('breakdown').innerHTML=[
     ['الأساسي + البدلات المضافة (مرجع)',fmt(c.ref)],
@@ -594,6 +818,8 @@ function render(){
     `<div class="note ${c.diff<0?'neg':'pos'}" style="font-weight:700">${c.diff<0?'يوجد نقص غير مفسّر قدره ':'يوجد زيادة قدرها '}${fmt(Math.abs(c.diff))}</div>`;
 
   LAST_HR=runFullDiagnosis(c,$('analysis'));
+  renderSettlement(c);
+  renderAnnualReport(c.y);
   renderHr();
 }
 
@@ -604,7 +830,7 @@ function hrText(){
   const claimSum=claims.reduce((s,r)=>s+r.diff,0);
   return[
     `كشف مراجعة راتب — ${setup.empName||'موظف'} (${setup.empId||'-'})`,
-    `المرجع: ${setup.days} يوم / ${setup.hpd} س | إجمالي المطالبات: ${fmt(claimSum)}`,
+    `المرجع: ${setup.days} يوم / ${setup.hpd} س | إجمالي المطالبات: ${fmt(claimSum)} (${numberToArabicWords(claimSum)})`,
     ...(claims.length?claims.map(r=>`- ${r.label} [${r.slipRef||'-'} | ${r.payDate||'-'}]: متوقع ${fmt(r.exp)} | مستلم ${fmt(r.rec)} | فرق ${fmt(r.diff)} | ${r.diagTop} | مطلوب: ${r.diagDoc}${r.note?' | '+r.note:''}`):['لا توجد فروقات جوهرية تستدعي مطالبة.']),
     ...(rounding.length?['فروق تقريب مستبعدة: '+rounding.map(r=>`${r.label} (${fmt(r.diff)})`).join('، ')]:[]),
     'يرجى الإفادة بالاعتماد أو إرفاق المستند المحاسبي.'
@@ -637,14 +863,15 @@ function renderHr(){
       </tr>`).join(''):'<tr><td colspan="6">لا توجد فروقات جوهرية تستدعي مطالبة.</td></tr>'}</tbody>
     </table>
     ${rounding.length?`<p class="note">فروق تقريب مستبعدة من المطالبة: ${rounding.map(r=>`${r.label} (${fmt(r.diff)})`).join('، ')}</p>`:''}
-    <p style="font-weight:800">صافي المطالبات: <span class="${net<0?'neg':'pos'}">${fmt(net)}</span></p>
+    <p style="font-weight:800">صافي المطالبات: <span class="${net<0?'neg':'pos'}">${fmt(net)}</span> <span class="note">(${esc(numberToArabicWords(net))})</span></p>
     <div class="hr-sign"><div>توقيع الموظف</div><div>اعتماد HR والختم</div></div>`;
 }
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
-  ['home','annual','setup'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
+  ['home','settlement','annual','setup'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
   if(b.dataset.tab==='setup')fillSetup();
-  if(b.dataset.tab==='annual')renderHr();
+  if(b.dataset.tab==='settlement')fillSettle();
+  if(b.dataset.tab==='annual'){renderAnnualReport(+$('ySel').value||new Date().getFullYear());renderHr();}
 });
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
   if(b.dataset.preset==='alw'){setup.alw.push({n:b.dataset.name,v:0,i:b.dataset.inc==='1'});renderList('alwList',setup.alw,true);}
@@ -655,6 +882,12 @@ $('addAlwBtn').onclick=()=>{setup.alw.push({n:'بدل جديد',v:0,i:false});re
 $('addDedBtn').onclick=()=>{setup.ded.push({n:'خصم جديد',v:0});renderList('dedList',setup.ded,false)};
 $('saveSetupBtn').onclick=()=>{readSetup();render();document.querySelector('[data-tab="home"]').click()};
 $('autoDaysBtn').onclick=()=>{['dN','dF','dH'].forEach(id=>$(id).value='');render()};
+$('clearMonthInputsBtn').onclick=()=>{
+  ['recInp','payDate','slipRef','noteInp','dN','dF','dH'].forEach(id=>$(id).value='');
+  $('absDays').value='0';$('extraOtHrs').value='0';
+  $('msg').textContent='تم تصفير حقول الشهر.';
+  render();
+};
 $('saveBtn').onclick=()=>{
   const c=calc(), key=`${c.y}-${String(c.m+1).padStart(2,'0')}`;
   ledger[key]={
@@ -666,6 +899,16 @@ $('saveBtn').onclick=()=>{
   };
   localStorage.setItem(KEY_L,JSON.stringify(ledger));
   $('msg').textContent=`تم حفظ ${MONTHS[c.m]} ${c.y}`;
+  renderAnnualReport(c.y);
+  renderHr();
+};
+$('delSnapBtn').onclick=()=>{
+  const y=+$('ySel').value||2026, m=+$('mSel').value||0, key=`${y}-${String(m+1).padStart(2,'0')}`;
+  if(!ledger[key]){$('msg').textContent='لا توجد لقطة محفوظة لهذا الشهر.';return;}
+  delete ledger[key];
+  localStorage.setItem(KEY_L,JSON.stringify(ledger));
+  $('msg').textContent=`تم حذف لقطة ${MONTHS[m]} ${y}`;
+  renderAnnualReport(y);
   renderHr();
 };
 $('syncLedgerBtn').onclick=()=>{
@@ -680,17 +923,59 @@ $('syncLedgerBtn').onclick=()=>{
     updated++;
   });
   localStorage.setItem(KEY_L,JSON.stringify(ledger));
+  renderAnnualReport(+$('ySel').value||new Date().getFullYear());
   renderHr();
   $('hrMsg').textContent=`تمت مزامنة ${updated} لقطة مع الثوابت الحالية.`;
 };
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(hrText());$('hrMsg').textContent='تم النسخ.'}catch{$('hrMsg').textContent='تعذر النسخ.'}};
 $('waBtn').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(hrText()),'_blank');
+
+$('exportBtn').onclick=()=>{
+  readSetup();
+  const payload={version:2,exportedAt:new Date().toISOString(),setup,settle,ledger};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`kashf-ratbi-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('setupMsg').textContent='تم تصدير النسخة الاحتياطية.';
+};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=e=>{
+  const file=e.target.files?.[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(String(reader.result||'{}'));
+      if(data.setup)setup={...clone(DEFAULT_SETUP),...data.setup};
+      if(data.settle)settle={...clone(DEFAULT_SETTLE),...data.settle};
+      if(data.ledger && typeof data.ledger==='object')ledger=data.ledger;
+      localStorage.setItem(KEY_S,JSON.stringify(setup));
+      localStorage.setItem(KEY_T,JSON.stringify(settle));
+      localStorage.setItem(KEY_L,JSON.stringify(ledger));
+      fillSetup();fillSettle();render();
+      $('setupMsg').textContent='تم استيراد البيانات وحفظها بنجاح.';
+    }catch{
+      $('setupMsg').textContent='ملف JSON غير صالح.';
+    }
+    e.target.value='';
+  };
+  reader.readAsText(file);
+};
+
 ['mSel','ySel','recInp','absDays','extraOtHrs','payDate','slipRef','noteInp','dN','dF','dH'].forEach(id=>{
   $(id).addEventListener('input',()=>{if(id==='mSel'||id==='ySel')calendar();render();});
+});
+['svcYears','lvDays','unpaidDays','lvBaseMode'].forEach(id=>{
+  $(id).addEventListener('input',()=>{readSettle();render();});
+  $(id).addEventListener('change',()=>{readSettle();render();});
 });
 
 $('mSel').value=new Date().getMonth();
 $('ySel').value=new Date().getFullYear();
+fillSettle();
 calendar();
 render();
 </script>
